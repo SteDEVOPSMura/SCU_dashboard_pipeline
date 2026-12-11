@@ -1,0 +1,215 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+    
+  "@id": "https://w3id.org/italia/scu/data/dataset-candidature",
+  "@type": "Table",
+  "url": "Candidature.csv",
+  "rdfs:seeAlso": {
+    "@type": ["qb:DataSet", "dcat:Dataset"]
+  },
+  "http://purl.org/dc/terms/title": "Domande di candidatura al Servizio Civile Universale per bando, settore e sede",
+  "http://purl.org/dc/terms/publisher": {
+    "@id": "https://w3id.org/italia/data/public-organization/dpgscu"
+  },
+  "qb:structure": {
+    "@id": "https://w3id.org/italia/scu/data/dsd-candidature",
+    "@type": "qb:DataStructureDefinition",
+    "qb:component": [
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimBando",
+          "@type": [
+            "qb:DimensionProperty",
+            "qb:CodedProperty"
+          ],
+          "rdfs:label": "Bando SCU",
+          "qb:concept": {
+            "@id": "https://w3id.org/italia/onto/Project/Call"
+          },
+          "qb:codeList": {
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#bandi-scu"
+          },
+          "rdfs:range": {
+            "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimAnnoBando",
+          "@type": "qb:DimensionProperty",
+          "rdfs:label": "Anno del bando",
+          "rdfs:range": {
+            "@id": "xsd:gYear"
+          },
+          "qb:concept": {
+            "@id": "https://w3id.org/italia/onto/Project/Call"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimSettoreIntervento",
+          "@type": [
+            "qb:DimensionProperty",
+            "qb:CodedProperty"
+          ],
+          "rdfs:label": "Settore di intervento",
+          "qb:concept": {
+            "@id": "http://data.europa.eu/s66#businessSector"
+          },
+          "qb:codeList": {
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#settore-intervento-scu"
+          },
+          "rdfs:range": {
+            "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimNazioneSede",
+          "@type": [
+            "qb:DimensionProperty",
+            "qb:CodedProperty"
+          ],
+          "rdfs:label": "Nazione della sede",
+          "qb:concept": {
+            "@id": "https://w3id.org/italia/onto/CLV/Country"
+          },
+          "qb:codeList": {
+            "@id": "http://publications.europa.eu/resource/authority/country"
+          },
+          "rdfs:range": {
+            "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimRegioneSede",
+          "@type": [
+            "qb:DimensionProperty",
+            "qb:CodedProperty"
+          ],
+          "rdfs:label": "Regione della sede",
+          "qb:concept": {
+            "@id": "https://w3id.org/italia/onto/CLV/Region"
+          },
+          "qb:codeList": {
+            "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions"
+          },
+          "rdfs:range": {
+            "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimGMO",
+          "@type": "qb:DimensionProperty",
+          "rdfs:label": "Riserva Giovani con Minori Opportunità (GMO)",
+          "rdfs:range": {
+            "@id": "xsd:boolean"
+          },
+          "qb:concept": {
+            "@id": "http://eurovoc.europa.eu/2873"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:measure": {
+          "@id": "https://w3id.org/italia/scu/onto/numDomandePresentate",
+          "@type": "qb:MeasureProperty",
+          "rdfs:label": "Numero domande presentate",
+          "rdfs:range": {
+            "@id": "xsd:positiveInteger"
+          }
+        }
+      }
+    ]
+  },
+  "tableSchema": {
+    "aboutUrl": "https://w3id.org/italia/scu/data/candidature/obs/{bando}/{anno_bando}/{settore_intervento}/{nazione_sede}/{regione_sede}/{gmo}",
+    "columns": [
+      {
+        "name": "bando",
+        "titles": "Bando",
+        "required": true,
+        "datatype": "string",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimBando",
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#bando-scu-{bando}"
+      },
+      {
+        "name": "anno_bando",
+        "titles": "Anno bando",
+        "required": true,
+        "datatype": "gYear",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimAnnoBando"
+      },
+      {
+        "name": "settore_intervento",
+        "titles": "Settore intervento",
+        "required": true,
+        "datatype": "string",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimSettoreIntervento",
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#settore-intervento-{settore_intervento}"
+      },
+      {
+        "name": "nazione_sede",
+        "titles": "Nazione sede",
+        "required": true,
+        "datatype": "string",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimNazioneSede",
+        "valueUrl": "http://publications.europa.eu/resource/authority/country/{nazione_sede}"
+      },
+      {
+        "name": "regione_sede",
+        "titles": "Regione sede",
+        "required": true,
+        "datatype": "string",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimRegioneSede",
+        "valueUrl": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/{regione_sede}"
+      },
+      {
+        "name": "gmo",
+        "titles": "GMO",
+        "required": true,
+        "datatype": "boolean",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimGMO"
+      },
+      {
+        "name": "num_domande_presentate",
+        "titles": "Numero domande presentate",
+        "required": true,
+        "datatype": "positiveInteger",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/numDomandePresentate"
+      },
+      {
+        "virtual": true,
+        "propertyUrl": "rdf:type",
+        "valueUrl": "qb:Observation"
+      },
+      {
+        "virtual": true,
+        "propertyUrl": "qb:dataSet",
+        "valueUrl": "https://w3id.org/italia/scu/data/dataset-candidature"
+      }
+    ],
+    "primaryKey": [
+      "bando",
+      "anno_bando",
+      "settore_intervento",
+      "nazione_sede",
+      "regione_sede",
+      "gmo"
+    ]
+  }
+}

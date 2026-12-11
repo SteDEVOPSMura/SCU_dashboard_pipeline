@@ -1,0 +1,210 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "@id": "https://w3id.org/italia/scu/data/dataset-programmi",
+  "@type": "Table",
+  "rdfs:seeAlso": {
+    "@type": ["qb:DataSet", "dcat:Dataset"]
+  },
+  "url": "Programmi.csv",
+  "http://purl.org/dc/terms/title": "Programmi di intervento del Servizio Civile Universale per bando, tipo di ente, ambito di azione e settore",
+  "http://purl.org/dc/terms/publisher": {
+    "@id": "https://w3id.org/italia/data/public-organization/dpgscu"
+  },
+  "qb:structure": {
+    "@id": "https://w3id.org/italia/scu/data/dsd-programmi",
+    "@type": "qb:DataStructureDefinition",
+    "qb:component": [
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimBando",
+          "@type": [
+            "qb:DimensionProperty",
+            "qb:CodedProperty"
+          ],
+          "rdfs:label": "Bando SCU",
+          "qb:concept": {
+            "@id": "https://w3id.org/italia/onto/Project/Call"
+          },
+          "qb:codeList": {
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#bandi-scu"
+          },
+          "rdfs:range": {
+            "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimAnnoBando",
+          "@type": "qb:DimensionProperty",
+          "rdfs:label": "Anno del bando",
+          "rdfs:range": {
+            "@id": "xsd:gYear"
+          },
+          "qb:concept": {
+            "@id": "https://w3id.org/italia/onto/Project/Call"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimTipoEnte",
+          "@type": [
+            "qb:DimensionProperty",
+            "qb:CodedProperty"
+          ],
+          "rdfs:label": "Natura giuridica dell'ente (Pubblico/Privato)",
+          "qb:concept": {
+            "@id": "https://w3id.org/italia/onto/COV/Organization"
+          },
+          "qb:codeList": {
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#tipo-ente"
+          },
+          "rdfs:range": {
+            "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimAmbitoAzione",
+          "@type": [
+            "qb:DimensionProperty",
+            "qb:CodedProperty"
+          ],
+          "rdfs:label": "Ambito di azione del programma/progetto",
+          "qb:concept": {
+            "@id": "http://data.europa.eu/s66#FundingScheme"
+          },
+          "qb:codeList": {
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#ambiti-azione-scu"
+          },
+          "rdfs:range": {
+            "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimSettoreIntervento",
+          "@type": [
+            "qb:DimensionProperty",
+            "qb:CodedProperty"
+          ],
+          "rdfs:label": "Settore di intervento",
+          "qb:concept": {
+            "@id": "http://data.europa.eu/s66#businessSector"
+          },
+          "qb:codeList": {
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#settore-intervento-scu"
+          },
+          "rdfs:range": {
+            "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:measure": {
+          "@id": "https://w3id.org/italia/scu/onto/numProgrammi",
+          "@type": "qb:MeasureProperty",
+          "rdfs:label": "Numero programmi di intervento",
+          "rdfs:range": {
+            "@id": "xsd:positiveInteger"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:measure": {
+          "@id": "https://w3id.org/italia/scu/onto/numProgetti",
+          "@type": "qb:MeasureProperty",
+          "rdfs:label": "Numero progetti",
+          "rdfs:range": {
+            "@id": "xsd:positiveInteger"
+          }
+        }
+      }
+    ]
+  },
+  "tableSchema": {
+    "aboutUrl": "https://w3id.org/italia/scu/data/programmi/obs/{bando}/{anno_bando}/{tipo_ente}/{ambito_azione}/{settore_intervento}",
+    "columns": [
+      {
+        "name": "bando",
+        "titles": "Bando",
+        "required": true,
+        "datatype": "string",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimBando",
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#bando-scu-{bando}"
+      },
+      {
+        "name": "anno_bando",
+        "titles": "Anno bando",
+        "required": true,
+        "datatype": "gYear",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimAnnoBando"
+      },
+      {
+        "name": "tipo_ente",
+        "titles": "Tipo ente",
+        "required": true,
+        "datatype": "string",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimTipoEnte",
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#tipo-ente-{tipo_ente}"
+      },
+      {
+        "name": "ambito_azione",
+        "titles": "Ambito azione",
+        "required": true,
+        "datatype": "string",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimAmbitoAzione",
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#ambiti-azione-{ambito_azione}"
+      },
+      {
+        "name": "settore_intervento",
+        "titles": "Settore intervento",
+        "required": true,
+        "datatype": "string",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimSettoreIntervento",
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#settore-intervento-{settore_intervento}"
+      },
+      {
+        "name": "num_programmi",
+        "titles": "Numero programmi di intervento",
+        "required": true,
+        "datatype": "positiveInteger",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/numProgrammi"
+      },
+      {
+        "name": "num_progetti",
+        "titles": "Numero progetti",
+        "required": true,
+        "datatype": "positiveInteger",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/numProgetti"
+      },
+      {
+        "virtual": true,
+        "propertyUrl": "rdf:type",
+        "valueUrl": "qb:Observation"
+      },
+      {
+        "virtual": true,
+        "propertyUrl": "qb:dataSet",
+        "valueUrl": "https://w3id.org/italia/scu/data/dataset-programmi"
+      }
+    ],
+    "primaryKey": [
+      "bando",
+      "anno_bando",
+      "tipo_ente",
+      "ambito_azione",
+      "settore_intervento"
+    ]
+  }
+}

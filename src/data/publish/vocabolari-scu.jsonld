@@ -1,0 +1,1526 @@
+{
+  "@context": {
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "scu-voc": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#",
+    "skos:inScheme": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "scu-voc:bandi-scu",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Bandi del Servizio Civile Universale"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-programma-scu-anno-2025-autofinanziato",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Programma SCU anno 2025 autofinanziato"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-accompagnamento-grandi-invalidi-e-ciechi-civili-2021",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU accompagnamento grandi invalidi e ciechi civili 2021"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-accompagnamento-grandi-invalidi-e-ciechi-civili-2023",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU accompagnamento grandi invalidi e ciechi civili 2023"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-accompagnamento-grandi-invalidi-e-ciechi-civili-2025",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU accompagnamento grandi invalidi e ciechi civili 2025"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-autofinanziati-2020",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU Autofinanziati 2020"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-autofinanziato-2022",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU autofinanziato 2022"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-autofinanziato-2024",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU autofinanziato 2024"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-autofinanziato-2025",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU autofinanziato 2025"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-ordinario-2019-integrazione",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU ordinario 2019 – integrazione"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-ordinario-2020",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU ordinario 2020"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-ordinario-2021",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU ordinario 2021"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-ordinario-2022",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU ordinario 2022"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-ordinario-2023",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU ordinario 2023"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-ordinario-2024",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU ordinario 2024"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-ordinario-2026",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU ordinario 2026"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-tematico-2021-digitale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU tematico 2021 - digitale"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-tematico-2021-digitale-scorrimento-graduatoria",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU tematico 2021- digitale  (scorrimento graduatoria)"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-tematico-2022-ambientale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU tematico 2022 - ambientale"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-tematico-2022-digitale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU tematico 2022 - digitale"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-tematico-2023-digitale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU tematico 2023 - digitale"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-tematico-2024-ambientale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU tematico 2024 - ambientale"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-tematico-2024-digitale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU tematico 2024 - digitale"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-tematico-2024-giubileo",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU tematico 2024 - Giubileo"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-tematico-2025-agricolo",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU tematico 2025 - agricolo"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-tematico-2025-ambientale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCU tematico 2025 - ambientale"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-servizio-civile-agricolo-2025",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Servizio Civile Agricolo 2025"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-servizio-civile-ambientale-2025",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Servizio Civile Ambientale 2025"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-servizio-civile-digitale-2025",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Servizio Civile Digitale 2025"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-straordinario-scad-23-dicembre-2025",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "STRAORDINARIO (Scad. 23 DICEMBRE 2025)"
+      }
+    },
+    {
+      "@id": "scu-voc:bando-scu-suppressed",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:bandi-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SUPPRESSED"
+      },
+      "skos:definition": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      }
+    },
+    {
+      "@id": "scu-voc:tipo-ente",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Tipo di ente"
+      }
+    },
+    {
+      "@id": "scu-voc:tipo-ente-privato",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:tipo-ente",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PRIVATO"
+      }
+    },
+    {
+      "@id": "scu-voc:tipo-ente-pubblico",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:tipo-ente",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PUBBLICO"
+      }
+    },
+    {
+      "@id": "scu-voc:tipo-ente-suppressed",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:tipo-ente",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SUPPRESSED"
+      },
+      "skos:definition": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      }
+    },
+    {
+      "@id": "scu-voc:ruolo-ente-scu",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Ruolo dell'ente"
+      }
+    },
+    {
+      "@id": "scu-voc:ruolo-ente-capofila",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ruolo-ente-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Ente Capofila"
+      }
+    },
+    {
+      "@id": "scu-voc:ruolo-ente-di-accoglienza",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ruolo-ente-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Ente di Accoglienza"
+      }
+    },
+    {
+      "@id": "scu-voc:ruolo-suppressed",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ruolo-ente-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SUPPRESSED"
+      },
+      "skos:definition": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      }
+    },
+    {
+      "@id": "scu-voc:settore-intervento-scu",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Settore di intervento"
+      }
+    },
+    {
+      "@id": "scu-voc:settore-intervento-agricoltura-in-zona-di-montagna-agricoltura-sociale-e-biodiversita",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:settore-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Agricoltura in zona di montagna, agricoltura sociale e biodiversità"
+      }
+    },
+    {
+      "@id": "scu-voc:settore-intervento-assistenza",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:settore-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Assistenza"
+      }
+    },
+    {
+      "@id": "scu-voc:settore-intervento-educazione-e-promozione-culturale-paesaggistica-ambientale-del-turismo-sostenibile-e-sociale-e-dello-sport",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:settore-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Educazione e promozione culturale, paesaggistica, ambientale, del turismo sostenibile e sociale e dello sport"
+      }
+    },
+    {
+      "@id": "scu-voc:settore-intervento-estero-promozione-della-pace-tra-i-popoli-della-nonviolenza-e-della-difesa-non-armata-promozione-e-tutela-dei-diritti-umani-cooperazione-allo-sviluppo-promozione-della-cultura-italiana-allestero-e-sostegno-alle-comunita-di-italiani",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:settore-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Estero: promozione della pace tra i popoli, della nonviolenza e della difesa non armata; promozione e tutela dei diritti umani; cooperazione allo sviluppo; promozione della cultura italiana all’estero e sostegno alle comunità di italiani"
+      }
+    },
+    {
+      "@id": "scu-voc:settore-intervento-patrimonio-ambientale-e-riqualificazione-urbana",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:settore-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Patrimonio ambientale e riqualificazione urbana"
+      }
+    },
+    {
+      "@id": "scu-voc:settore-intervento-patrimonio-storico-artistico-e-culturale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:settore-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Patrimonio storico, artistico e culturale"
+      }
+    },
+    {
+      "@id": "scu-voc:settore-intervento-protezione-civile",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:settore-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Protezione Civile"
+      }
+    },
+    {
+      "@id": "scu-voc:settore-intervento-suppressed",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:settore-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SUPPRESSED"
+      },
+      "skos:definition": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-scu",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Area di intervento"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-adulti-e-terza-eta-in-condizioni-di-disagio",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Adulti e terza età in condizioni di disagio"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-agricoltura-in-zone-di-montagna",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Agricoltura in zone di montagna"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-agricoltura-sociale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Agricoltura sociale (...)"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-altri-soggetti-in-condizione-di-disagio-o-di-esclusione-sociale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Altri soggetti in condizione di disagio o di esclusione sociale"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-animazione-culturale-con-gli-anziani",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Animazione culturale con gli anziani"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-animazione-culturale-verso-giovani",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Animazione culturale verso giovani"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-animazione-culturale-verso-minori",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Animazione culturale verso minori"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-animazione-di-comunita",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Animazione di comunità"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-attivita-artistiche-cinema-teatro-fotografia-e-arti-visive-finalizzate-a-processi-di-inclusione",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Attività artistiche (cinema, teatro, fotografia e arti visive,….) finalizzate a processi di inclusione"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-attivita-di-tutoraggio-scolastico",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Attività di tutoraggio scolastico"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-attivita-educative-e-di-promozione-culturale-rivolte-agli-stranieri",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Attività educative e di promozione culturale rivolte agli stranieri"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-attivita-interculturali",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Attività interculturali"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-cooperazione-allo-sviluppo",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Cooperazione allo sviluppo (...)"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-cura-e-conservazione-biblioteche",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Cura e conservazione biblioteche"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-detenuti-detenuti-in-misure-alternative-alla-pena-ex-detenuti",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Detenuti, detenuti in misure alternative alla pena, ex detenuti"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-diffusione-della-conoscenza-e-della-cultura-della-protezione-civile-e-attivita-di-informazione-alla-popolazione",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Diffusione della conoscenza e della cultura della protezione civile e attività di informazione alla popolazione"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-disabili",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Disabili"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-donne-con-minori-a-carico-e-donne-in-difficolta",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Donne con minori a carico e donne in difficoltà"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-educazione-alimentare",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Educazione alimentare"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-educazione-allo-sviluppo-sostenibile",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Educazione allo sviluppo sostenibile"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-educazione-e-promozione-ambientale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Educazione e promozione ambientale"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-educazione-e-promozione-dei-diritti-dei-consumatori",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Educazione e promozione dei diritti dei consumatori"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-educazione-e-promozione-dei-diritti-del-cittadino",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Educazione e promozione dei diritti del cittadino"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-educazione-e-promozione-del-turismo-sostenibile-e-sociale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Educazione e promozione del turismo sostenibile e sociale"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-educazione-e-promozione-della-differenza-di-genere",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Educazione e promozione della differenza di genere"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-educazione-e-promozione-della-legalita",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Educazione e promozione della legalità"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-educazione-e-promozione-della-pace-dei-diritti-umani-della-nonviolenza-e-della-difesa-non-armata-della-patria",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Educazione e promozione della pace, dei diritti umani, della nonviolenza e della difesa non armata della Patria"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-educazione-e-promozione-dello-sport-anche-finalizzate-a-processi-di-inclusione",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Educazione e promozione dello sport, anche finalizzate a processi di inclusione"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-educazione-e-promozione-paesaggistica",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Educazione e promozione paesaggistica"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-educazione-informatica",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Educazione informatica"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-gestione-delle-emergenze",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Gestione delle emergenze"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-lotta-all-evasione-e-all-abbandono-scolastici-e-all-di-analfabetismo-ritorno",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Lotta all'evasione e all'abbandono scolastici e all'di analfabetismo ritorno"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-migranti",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Migranti"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-minoranze",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Minoranze"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-minori-e-giovani-in-condizioni-di-disagio-o-di-esclusione-sociale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Minori e giovani in condizioni di disagio o di esclusione sociale"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-pazienti-affetti-da-patologie-temporaneamente-e-o-permanentemente-invalidanti-e-o-in-fase-terminale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Pazienti affetti da patologie temporaneamente e/o permanentemente invalidanti e/o in fase terminale"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-persone-affette-da-dipendenze-tossicodipendenza-etilismo-tabagismo-ludopatia",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Persone affette da dipendenze (tossicodipendenza, etilismo, tabagismo, ludopatia...)"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-persone-vittime-di-discriminazioni",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Persone vittime di discriminazioni"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-persone-vittime-di-violenza",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Persone vittime di violenza"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-prevenzione-e-mitigazione-dei-rischi",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Prevenzione e mitigazione dei rischi"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-prevenzione-e-monitoraggio-inquinamento-dell-aria",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Prevenzione e monitoraggio inquinamento dell'aria"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-prevenzione-e-monitoraggio-inquinamento-delle-acque",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Prevenzione e monitoraggio inquinamento delle acque"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-previsione-dei-rischi",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Previsione dei rischi"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-promozione-della-cultura-italiana-all-estero",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Promozione della cultura italiana all'estero"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-promozione-della-pace-fra-i-popoli-all-estero",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Promozione della pace fra i popoli, all'estero"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-promozione-e-tutela-dei-diritti-umani-all-estero",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Promozione e tutela dei diritti umani, all'estero"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-richiedenti-asilo-e-titolari-di-protezione-internazionale-ed-umanitaria-minori-non-accompagnati",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Richiedenti asilo e titolari di protezione internazionale ed umanitaria - minori non accompagnati"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-riduzione-degli-impatti-ambientali-connessi-alla-produzione-dei-rifiuti",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Riduzione degli impatti ambientali connessi alla produzione dei rifiuti"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-riqualificazione-urbana",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Riqualificazione urbana"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-salvaguardia-del-suolo",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Salvaguardia del suolo"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-salvaguardia-della-biodiversita",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Salvaguardia della biodiversità"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-salvaguardia-e-tutela-di-parchi-e-oasi-naturalistiche",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Salvaguardia e tutela di Parchi e oasi naturalistiche"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-salvaguardia-tutela-e-incremento-del-patrimonio-forestale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Salvaguardia, tutela e incremento del patrimonio forestale"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-servizi-allinfanzia",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Servizi all’infanzia"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-sostegno-alle-comunita-di-italiani-all-estero",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Sostegno alle comunità di italiani all'estero"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-sportelli-informa",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Sportelli informa... (...)"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-superamento-delle-emergenze",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Superamento delle emergenze"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-suppressed",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SUPPRESSED"
+      },
+      "skos:definition": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-testimoni-di-giustizia-e-vittime-dell-illegalita",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Testimoni di giustizia e vittime dell'illegalità"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-tutela-e-valorizzazione-dei-beni-storici-artistici-e-culturali",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Tutela e valorizzazione dei beni storici, artistici e culturali"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-valorizzazione-centri-storici-minori",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Valorizzazione centri storici minori"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-valorizzazione-delle-minoranze-linguistiche-e-delle-culture-locali",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Valorizzazione delle minoranze linguistiche e delle culture locali"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-valorizzazione-sistema-museale-pubblico-e-privato",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Valorizzazione sistema museale pubblico e privato"
+      }
+    },
+    {
+      "@id": "scu-voc:area-intervento-valorizzazione-storie-e-culture-locali",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:area-intervento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Valorizzazione storie e culture locali"
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-scu",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Ambiti di azione SCU"
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-AMB_01",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ambiti-azione-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Sostegno, inclusione e partecipazione delle persone fragili nella vita sociale e culturale del Paese"
+      },
+      "skos:notation": "AMB_01",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/controlled-vocabulary/classifications-for-public-services/public-services-subject-matters/2"
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-AMB_02",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ambiti-azione-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Crescita della resilienza delle comunità"
+      },
+      "skos:notation": "AMB_02",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/controlled-vocabulary/classifications-for-public-services/public-services-subject-matters/2"
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-AMB_03",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ambiti-azione-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Rafforzamento della coesione sociale, anche attraverso l'incontro tra diverse generazioni e l'avvicinamento dei cittadini alle istituzioni"
+      },
+      "skos:notation": "AMB_03",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/controlled-vocabulary/classifications-for-public-services/public-services-subject-matters/2"
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-AMB_04",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ambiti-azione-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Tutela del diritto alla salute per favorire l'accesso ai servizi e garantire l'autonomia e il benessere delle persone"
+      },
+      "skos:notation": "AMB_04",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/controlled-vocabulary/classifications-for-public-services/public-services-subject-matters/2"
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-AMB_05",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ambiti-azione-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Tutela, valorizzazione, promozione e fruibilità dei beni artistici, culturali e ambientali"
+      },
+      "skos:notation": "AMB_05",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/controlled-vocabulary/classifications-for-public-services/public-services-subject-matters/10"
+      },
+      "skos:note": {
+        "@language": "it",
+        "@value": "Ambito SCU combinato: mappato su 'Cultura e tempo libero' (10), con affinità secondaria verso 'Ambiente' (11)."
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-AMB_06",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ambiti-azione-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Contrasto alla illegalità, alla violenza e alle dipendenze, anche attraverso attività di prevenzione e di educazione"
+      },
+      "skos:notation": "AMB_06",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/controlled-vocabulary/classifications-for-public-services/public-services-subject-matters/8"
+      },
+      "skos:note": {
+        "@language": "it",
+        "@value": "Mappato su 'Giustizia e sicurezza pubblica' (8) per illegalità/violenza; per le dipendenze afferisce anche a 'Salute, benessere e assistenza' (2)."
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-AMB_07",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ambiti-azione-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Accessibilità alla educazione scolastica, con particolare riferimento alle aree d'emergenza educativa e benessere nelle scuole"
+      },
+      "skos:notation": "AMB_07",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/controlled-vocabulary/classifications-for-public-services/public-services-subject-matters/1"
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-AMB_08",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ambiti-azione-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Diffusione della cultura dello sport e promozione dell'attività motoria, al fine di migliorare la vita delle persone favorendo l'integrazione sociale"
+      },
+      "skos:notation": "AMB_08",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/controlled-vocabulary/classifications-for-public-services/public-services-subject-matters/10"
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-AMB_09",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ambiti-azione-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Gestione, manutenzione, tutela e valorizzazione del territorio, con particolare riferimento alle aree caratterizzate da rischio sismico, dissesto idrogeologico e da consumo del suolo"
+      },
+      "skos:notation": "AMB_09",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/controlled-vocabulary/classifications-for-public-services/public-services-subject-matters/11"
+      },
+      "skos:note": {
+        "@language": "it",
+        "@value": "Include prevenzione del rischio sismico/idrogeologico e tutela del suolo: mappato su 'Ambiente' (11), con affinità verso 'Catasto e urbanistica' (5)."
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-AMB_10",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ambiti-azione-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Promozione della cultura italiana all'estero e sostegno alle comunità di italiani all'estero"
+      },
+      "skos:notation": "AMB_10",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/controlled-vocabulary/classifications-for-public-services/public-services-subject-matters/10"
+      },
+      "skos:note": {
+        "@language": "it",
+        "@value": "Mappato su 'Cultura e tempo libero' (10) per la promozione culturale; i servizi alle comunità all'estero toccano anche 'Anagrafe e stato civile' (6)."
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-AMB_11",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ambiti-azione-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Promozione della pace e diffusione della cultura dei diritti e loro tutela, anche per la riduzione delle ineguaglianze e delle discriminazioni"
+      },
+      "skos:notation": "AMB_11",
+      "skos:relatedMatch": {
+        "@id": "https://w3id.org/controlled-vocabulary/classifications-for-public-services/public-services-subject-matters/8"
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-AMB_12",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ambiti-azione-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Recupero e valorizzazione delle piccole comunità e sviluppo di quelle rurali anche attraverso l'utilizzo degli strumenti dell'agricoltura sociale"
+      },
+      "skos:notation": "AMB_12",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/controlled-vocabulary/classifications-for-public-services/public-services-subject-matters/15"
+      },
+      "skos:note": {
+        "@language": "it",
+        "@value": "Integra sviluppo delle aree rurali/piccoli comuni ('Agricoltura e pesca', 15) e agricoltura sociale ('Salute, benessere e assistenza', 2)."
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-AMB_13",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ambiti-azione-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Riqualificazione delle periferie e delle aree degradate delle città"
+      },
+      "skos:notation": "AMB_13",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/controlled-vocabulary/classifications-for-public-services/public-services-subject-matters/5"
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-AMB_14",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ambiti-azione-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Tutela e valorizzazione delle risorse naturali, della biodiversità, degli ecosistemi e degli animali attraverso modelli sostenibili di consumo e sviluppo"
+      },
+      "skos:notation": "AMB_14",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/controlled-vocabulary/classifications-for-public-services/public-services-subject-matters/11"
+      }
+    },
+    {
+      "@id": "scu-voc:ambiti-azione-SUPPRESSED",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:ambiti-azione-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      },
+      "skos:notation": "SUPPRESSED",
+      "skos:definition": {
+        "@language": "it",
+        "@value": "Valore assegnato dalla trasformazione di k-anonimato per evitare l'esposizione di celle a bassa frequenza."
+      }
+    },
+    {
+      "@id": "scu-voc:titolo-studio-scu",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Titolo di studio"
+      }
+    },
+    {
+      "@id": "scu-voc:titolo-studio-_U",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:titolo-studio-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Conseguito all'estero e non riconosciuto in Italia"
+      },
+      "skos:notation": "_U",
+      "skos:note": {
+        "@language": "it",
+        "@value": "Valore locale SCU: titolo conseguito all'estero e non riconosciuto in Italia, privo di corrispondenza diretta."
+      }
+    },
+    {
+      "@id": "scu-voc:titolo-studio-CTS_0",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:titolo-studio-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Nessun Titolo di Studio"
+      },
+      "skos:notation": "CTS_0",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/stat/controlled-vocabulary/education-and-labour/education-and-training/education-level/CTS_0"
+      }
+    },
+    {
+      "@id": "scu-voc:titolo-studio-CTS_1",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:titolo-studio-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Scuola primaria"
+      },
+      "skos:notation": "CTS_1",
+      "skos:closeMatch": {
+        "@id": "https://w3id.org/italia/stat/controlled-vocabulary/education-and-labour/education-and-training/education-level/CTS_1"
+      },
+      "skos:note": {
+        "@language": "it",
+        "@value": "Allineato alla codifica CTS del vocabolario ISTAT/CLAIST; verificare la corrispondenza puntuale con i codici di dettaglio."
+      }
+    },
+    {
+      "@id": "scu-voc:titolo-studio-CTS_2",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:titolo-studio-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Diploma di scuola secondaria di 1° grado"
+      },
+      "skos:notation": "CTS_2",
+      "skos:closeMatch": {
+        "@id": "https://w3id.org/italia/stat/controlled-vocabulary/education-and-labour/education-and-training/education-level/CTS_2"
+      },
+      "skos:note": {
+        "@language": "it",
+        "@value": "Allineato alla codifica CTS del vocabolario ISTAT/CLAIST per il primo ciclo di istruzione."
+      }
+    },
+    {
+      "@id": "scu-voc:titolo-studio-CTS_3",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:titolo-studio-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Diploma di scuola secondaria di 2° grado"
+      },
+      "skos:notation": "CTS_3",
+      "skos:closeMatch": {
+        "@id": "https://w3id.org/italia/stat/controlled-vocabulary/education-and-labour/education-and-training/education-level/CTS_3"
+      },
+      "skos:note": {
+        "@language": "it",
+        "@value": "Raggruppa i percorsi di istruzione secondaria di secondo grado secondo la classificazione ISTAT/CLAIST."
+      }
+    },
+    {
+      "@id": "scu-voc:titolo-studio-CTS_6",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:titolo-studio-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Laurea triennale"
+      },
+      "skos:notation": "CTS_6",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/stat/controlled-vocabulary/education-and-labour/education-and-training/education-level/CTS_6"
+      }
+    },
+    {
+      "@id": "scu-voc:titolo-studio-CTS_7",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:titolo-studio-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Laurea specialistica o magistrale"
+      },
+      "skos:notation": "CTS_7",
+      "skos:closeMatch": {
+        "@id": "https://w3id.org/italia/stat/controlled-vocabulary/education-and-labour/education-and-training/education-level/CTS_7"
+      },
+      "skos:note": {
+        "@language": "it",
+        "@value": "Raggruppa lauree magistrali/specialistiche e a ciclo unico nella classificazione ISTAT/CLAIST."
+      }
+    },
+    {
+      "@id": "scu-voc:titolo-studio-SUPPRESSED",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:titolo-studio-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      },
+      "skos:notation": "SUPPRESSED",
+      "skos:definition": {
+        "@language": "it",
+        "@value": "Valore assegnato dalla trasformazione di k-anonimato per evitare l'esposizione di celle a bassa frequenza."
+      }
+    },
+    {
+      "@id": "scu-voc:classe-cittadinanza-scu",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Classe di Cittadinanza"
+      }
+    },
+    {
+      "@id": "scu-voc:classe-cittadinanza-extra-ue",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:classe-cittadinanza-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "EXTRA UE"
+      },
+      "skos:note": {
+        "@language": "it",
+        "@value": "Cittadinanza di uno Stato non appartenente all'Unione Europea."
+      }
+    },
+    {
+      "@id": "scu-voc:classe-cittadinanza-non-definito",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:classe-cittadinanza-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Non Definito"
+      },
+      "skos:note": {
+        "@language": "it",
+        "@value": "Cittadinanza non specificata o non disponibile."
+      }
+    },
+    {
+      "@id": "scu-voc:classe-cittadinanza-suppressed",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:classe-cittadinanza-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SUPPRESSED"
+      },
+      "skos:definition": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      }
+    },
+    {
+      "@id": "scu-voc:classe-cittadinanza-ue",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:classe-cittadinanza-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "UE"
+      },
+      "skos:note": {
+        "@language": "it",
+        "@value": "Cittadinanza di uno Stato membro dell'Unione Europea."
+      }
+    },
+    {
+      "@id": "scu-voc:titolo-studio-conseguimento-scu",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Titolo di Studio Conseguimento"
+      }
+    },
+    {
+      "@id": "scu-voc:titolo-studio-conseguimento-1",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:titolo-studio-conseguimento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1"
+      },
+      "skos:note": {
+        "@language": "it",
+        "@value": "Conseguito in Italia"
+      }
+    },
+    {
+      "@id": "scu-voc:titolo-studio-conseguimento-2",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:titolo-studio-conseguimento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2"
+      },
+      "skos:note": {
+        "@language": "it",
+        "@value": "Conseguito all'estero e riconosciuto in Italia"
+      }
+    },
+    {
+      "@id": "scu-voc:titolo-studio-conseguimento-3",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:titolo-studio-conseguimento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "3"
+      },
+      "skos:note": {
+        "@language": "it",
+        "@value": "Conseguito all'estero e non riconosciuto in Italia"
+      }
+    },
+    {
+      "@id": "scu-voc:titolo-studio-conseguimento-u",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:titolo-studio-conseguimento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "_U"
+      }
+    },
+    {
+      "@id": "scu-voc:titolo-studio-conseguimento-suppressed",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:titolo-studio-conseguimento-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SUPPRESSED"
+      },
+      "skos:definition": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      }
+    }
+  ]
+}

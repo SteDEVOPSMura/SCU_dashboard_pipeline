@@ -1,0 +1,243 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+   
+  "@id": "https://w3id.org/italia/scu/data/dataset-posizioni",
+  "@type": "Table",
+  "rdfs:seeAlso": {
+    "@type": ["qb:DataSet", "dcat:Dataset"]
+  },
+  "url": "Posizioni.csv",
+  "http://purl.org/dc/terms/title": "Posizioni di Servizio Civile Universale previste e posti riservati GMO per bando, sede, ente e settore",
+  "http://purl.org/dc/terms/publisher": {
+    "@id": "https://w3id.org/italia/data/public-organization/dpgscu"
+  },
+  "qb:structure": {
+    "@id": "https://w3id.org/italia/scu/data/dsd-posizioni",
+    "@type": "qb:DataStructureDefinition",
+    "qb:component": [
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimBando",
+          "@type": [
+            "qb:DimensionProperty",
+            "qb:CodedProperty"
+          ],
+          "rdfs:label": "Bando SCU",
+          "qb:concept": {
+            "@id": "https://w3id.org/italia/onto/Project/Call"
+          },
+          "qb:codeList": {
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#bandi-scu"
+          },
+          "rdfs:range": {
+            "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimAnnoBando",
+          "@type": "qb:DimensionProperty",
+          "rdfs:label": "Anno del bando",
+          "rdfs:range": {
+            "@id": "xsd:gYear"
+          },
+          "qb:concept": {
+            "@id": "https://w3id.org/italia/onto/Project/Call"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimNazioneSede",
+          "@type": [
+            "qb:DimensionProperty",
+            "qb:CodedProperty"
+          ],
+          "rdfs:label": "Nazione della sede",
+          "qb:concept": {
+            "@id": "https://w3id.org/italia/onto/CLV/Country"
+          },
+          "qb:codeList": {
+            "@id": "http://publications.europa.eu/resource/authority/country"
+          },
+          "rdfs:range": {
+            "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimRegioneSede",
+          "@type": [
+            "qb:DimensionProperty",
+            "qb:CodedProperty"
+          ],
+          "rdfs:label": "Regione della sede",
+          "qb:concept": {
+            "@id": "https://w3id.org/italia/onto/CLV/Region"
+          },
+          "qb:codeList": {
+            "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions"
+          },
+          "rdfs:range": {
+            "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimTipoEnte",
+          "@type": [
+            "qb:DimensionProperty",
+            "qb:CodedProperty"
+          ],
+          "rdfs:label": "Natura giuridica dell'ente (Pubblico/Privato)",
+          "qb:concept": {
+            "@id": "https://w3id.org/italia/onto/COV/Organization"
+          },
+          "qb:codeList": {
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#tipo-ente"
+          },
+          "rdfs:range": {
+            "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:dimension": {
+          "@id": "https://w3id.org/italia/scu/onto/dimSettoreIntervento",
+          "@type": [
+            "qb:DimensionProperty",
+            "qb:CodedProperty"
+          ],
+          "rdfs:label": "Settore di intervento",
+          "qb:concept": {
+            "@id": "http://data.europa.eu/s66#businessSector"
+          },
+          "qb:codeList": {
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#settore-intervento-scu"
+          },
+          "rdfs:range": {
+            "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:measure": {
+          "@id": "https://w3id.org/italia/scu/onto/numPostiBando",
+          "@type": "qb:MeasureProperty",
+          "rdfs:label": "Numero posti previsti dal bando",
+          "rdfs:range": {
+            "@id": "xsd:nonNegativeInteger"
+          }
+        }
+      },
+      {
+        "@type": "qb:ComponentSpecification",
+        "qb:measure": {
+          "@id": "https://w3id.org/italia/scu/onto/numPostiGMO",
+          "@type": "qb:MeasureProperty",
+          "rdfs:label": "Numero posti riservati a GMO",
+          "rdfs:range": {
+            "@id": "xsd:nonNegativeInteger"
+          },
+          "qb:concept": {
+            "@id": "http://eurovoc.europa.eu/2873"
+          }
+        }
+      }
+    ]
+  },
+  "tableSchema": {
+    "aboutUrl": "https://w3id.org/italia/scu/data/posizioni/obs/{bando}/{anno_bando}/{nazione_sede}/{regione_sede}/{tipo_ente}/{settore_intervento}",
+    "columns": [
+      {
+        "name": "bando",
+        "titles": "Bando",
+        "required": true,
+        "datatype": "string",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimBando",
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#bando-scu-{bando}"
+      },
+      {
+        "name": "anno_bando",
+        "titles": "Anno bando",
+        "required": true,
+        "datatype": "gYear",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimAnnoBando"
+      },
+      {
+        "name": "nazione_sede",
+        "titles": "Nazione sede",
+        "required": true,
+        "datatype": "string",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimNazioneSede",
+        "valueUrl": "http://publications.europa.eu/resource/authority/country/{nazione_sede}"
+      },
+      {
+        "name": "regione_sede",
+        "titles": "Regione sede",
+        "required": true,
+        "datatype": "string",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimRegioneSede",
+        "valueUrl": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/{regione_sede}"
+      },
+      {
+        "name": "tipo_ente",
+        "titles": "Tipo ente",
+        "required": true,
+        "datatype": "string",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimTipoEnte",
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#tipo-ente-{tipo_ente}"
+      },
+      {
+        "name": "settore_intervento",
+        "titles": "Settore intervento",
+        "required": true,
+        "datatype": "string",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimSettoreIntervento",
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#settore-intervento-{settore_intervento}"
+      },
+      {
+        "name": "num_posti_bando",
+        "titles": "Numero posti previsti dal bando",
+        "required": true,
+        "datatype": "positiveInteger",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/numPostiBando"
+      },
+      {
+        "name": "num_posti_gmo",
+        "titles": "Numero posti riservati a GMO",
+        "required": true,
+        "datatype": "integer",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/numPostiGMO"
+      },
+      {
+        "virtual": true,
+        "propertyUrl": "rdf:type",
+        "valueUrl": "qb:Observation"
+      },
+      {
+        "virtual": true,
+        "propertyUrl": "qb:dataSet",
+        "valueUrl": "https://w3id.org/italia/scu/data/dataset-posizioni"
+      }
+    ],
+    "primaryKey": [
+      "bando",
+      "anno_bando",
+      "nazione_sede",
+      "regione_sede",
+      "tipo_ente",
+      "settore_intervento"
+    ]
+  }
+}
