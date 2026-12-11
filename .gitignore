@@ -1,0 +1,19 @@
+# Credenziali e configurazioni locali
+*.env
+*.env.*
+!*.env.example
+
+# Query riservate
+src/SQL/*.txt
+src/SQL/*.sql
+!src/SQL/*.example.sql
+
+# Dati e risultati: aggiungere solo dopo aver verificato che siano pubblicabili
+src/data/
+backup_metadata/
+
+# Log e file generati
+pipeline_execution.log
+__pycache__/
+**/__pycache__/
+*.py[cod]

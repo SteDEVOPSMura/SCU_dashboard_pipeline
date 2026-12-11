@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+"""
+===============================================================================
+PIPELINE DI ELABORAZIONE OPEN DATA - DIPARTIMENTO POLITICHE GIOVANILI E SCU
+===============================================================================
+File: main_pipeline.py
+Descrizione: Orchestratore principale ETL (Extract, Transform, Load) con 
+             privacy vincolata (k-anonymity k>=5 via Local Recoding),
+             pubblicazione dei dataset CSV,
+             controlli ISO/IEC 25012 e sistema di alerting automatico.
+===============================================================================
+"""
+
+import os
+import sys
+import logging
+import argparse
+import importlib
+from datetime import datetime
+import rdf_generator
+
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+
+import pandas as pd
+# Import only the helpers implemented by these modules.
+import clean_and_map
+import anonymizer
+from quality_checker import run_quality_assurance_stage
+from vocabulary_generator import generate_controlled_vocabularies
+
+# Configurazione del Logging di sistema
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s [%(levelname)s] %(name)s: %(message)s',
+    handlers=[
+        logging.StreamHandler(sys.stdout),
+        logging.FileHandler("pipeline_execution.log", encoding="utf-8")
+    ]
+)
+logger = logging.getLogger("MainPipeline")
+
+
+# =============================================================================
+# STRUTTURA DELLE DIRECTORY DI PROGETTO
+# =============================================================================
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CONFIG_DIR = os.path.join(BASE_DIR, "config")
+QUERIES_DIR = os.path.join(BASE_DIR, "SQL")
+DATA_RAW_DIR = os.path.join(BASE_DIR, "data", "raw")
+DATA_PROCESSED_DIR = os.path.join(BASE_DIR, "data", "processed")
+DATA_CLEANED_DIR = os.path.join(BASE_DIR, "data", "cleaned")
+DATA_ANONYMIZED_DIR = os.path.join(BASE_DIR, "data", "anonymized")
+DATA_PUBLISH_DIR = os.path.join(BASE_DIR, "data", "publish")
+BANDO_RENAME_PATH = os.path.join(QUERIES_DIR, "rinomina_bandi.txt")
+
+for directory in [CONFIG_DIR, QUERIES_DIR, DATA_RAW_DIR, DATA_PROCESSED_DIR, DATA_CLEANED_DIR, DATA_ANONYMIZED_DIR, DATA_PUBLISH_DIR]:
+    os.makedirs(directory, exist_ok=True)
+
+
+# =============================================================================
+# MODULI PIPELINE (IMPORTAZIONE O STUBS INLINE)
+# =============================================================================
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(CONFIG_DIR, "db_config.env"))
+except ImportError:
+    logger.warning("Modulo 'python-dotenv' non trovato. Le variabili d'ambiente verranno lette dal sistema.")
+
+
+
+DATASETS_TO_PROCESS = [
+    {
+        "filename": "Candidature.csv",
+        "raw_key": "candidature",
+        "anonymize": True,
+        "group_cols": [
+            "settore_intervento",
+            "bando",
+            "nazione_sede",
+            "regione_sede",
+        ],
+    },
+    {
+        "filename": "Candidature_tipo.csv",
+        "raw_key": "candidature_tipo",
+        "anonymize": True,
+        "group_cols": [
+            "settore_intervento",
+            "classe_cittadinanza",
+            "anno_nascita",
+            "titolo_studio",
+                        
+        ],
+    },
+    {
+        "filename": "Volontari.csv",
+        "raw_key": "volontari",
+        "anonymize": True,
+        "group_cols": [
+            "settore_intervento",
+            "tipo_ente",
+            "nazione_sede",
+            "regione_sede",
+            "tipologia_gmo",
+            "stato_volontario",
+            "bando",
+        ],
+    },
+    {
+        "filename": "Volontari_tipo.csv",
+        "raw_key": "volontari_tipo",
+        "anonymize": True,
+        "group_cols": [
+            "settore_intervento",
+            "classe_cittadinanza",
+            "anno_nascita",
+            "titolo_studio",
+            "titolo_studio_conseguimento",
+        ],
+    },
+    {"filename": "Enti.csv", "raw_key": "enti"},
+    {"filename": "Programmi.csv", "raw_key": "programmi"},
+    {"filename": "Progetti.csv", "raw_key": "progetti"},
+    {"filename": "Posizioni.csv", 
+     "raw_key": "posizioni",
+     "anonymize": False,
+     "group_cols": [
+         "settore_intervento",
+         "tipo_ente",
+         "bando",
+         "nazione_sede",
+         "regione_sede",
+     ]},
+]
+
+PERSONAL_COUNT_COLUMNS = {
+    "candidature": "num_domande_presentate",
+    "candidature_tipo": "num_domande_presentate",
+    "volontari": "num_volontari",
+    "volontari_tipo": "num_volontari",
+}
+
+
+# =============================================================================
+# FUNZIONI DI SUPPORTO PER L'ORCHESTRAZIONE
+# =============================================================================
+
+def check_environment():
+    """Verifica le variabili d'ambiente essenziali per la connessione DB e l'alerting."""
+    logger.info("=== FASE 0: Verifica Configurazione Ambiente e Sicurezza ===")
+    required_vars = ["DB_HOST", "DB_NAME", "DB_USER", "DB_PASSWORD"]
+    missing = [var for var in required_vars if not os.getenv(var)]
+    
+    if missing:
+        logger.warning(f"Attenzione: Le seguenti variabili d'ambiente non sono definite: {missing}")
+        logger.warning("La pipeline funzionerà in modalità simulazione/offline se i dati grezzi sono già presenti in data/raw/.")
+    else:
+        logger.info(f"Connessione configurata per DB: os.getenv('DB_NAME') su Host: os.getenv('DB_HOST')")
+
+def run_extraction_stage(force_reextract=False):
+    """
+    Fase 1: Estrazione SQL dalle sorgenti gestionali (Helios e DOL).
+    """
+    logger.info("=== FASE 1: Estrazione Dati dalle Sorgenti Gestionali (Helios & DOL) ===")
+    queries_map = {
+        "candidature": os.path.join(QUERIES_DIR, "candidature.txt"),
+        "candidature_tipo": os.path.join(QUERIES_DIR, "candidature_tipo.txt"),
+        "enti": os.path.join(QUERIES_DIR, "enti.txt"),
+        "volontari": os.path.join(QUERIES_DIR, "volontari.txt"),
+        "volontari_tipo": os.path.join(QUERIES_DIR, "volontari_tipo.txt"),
+        "posizioni": os.path.join(QUERIES_DIR, "posizioni_a_bando.txt"),
+        "programmi": os.path.join(QUERIES_DIR, "programmi.txt"),
+        "progetti": os.path.join(QUERIES_DIR, "progetti.txt")
+    }
+    
+    raw_files = {}
+    for key, qfile in queries_map.items():
+        raw_output_path = os.path.join(DATA_RAW_DIR, f"{key}_raw.csv")
+        raw_files[key] = raw_output_path
+        
+        if os.path.exists(raw_output_path) and not force_reextract:
+            logger.info(f"[-] File grezzo esistente trovato: {raw_output_path}. Estrazione SQL ignorata (usa --force per rieseguire).")
+        else:
+            if os.path.exists(qfile):
+                logger.info(f"[+] Esecuzione query SQL da {qfile} -> {raw_output_path}")
+                # Qui si invocherebbe db_extractor.extract_query_to_landing_zone(qfile, raw_output_path)
+                db_extractor = importlib.import_module("db_extractor")
+                db_extractor.extract_query_to_landing_zone(qfile, raw_output_path)
+
+            else:
+                logger.warning(f"[!] File di query {qfile} non trovato. Verificare la directory queries/.")
+                
+    return raw_files
+
+def load_and_prepare_raw_datasets(raw_files):
+    #return df(s) from files
+    raw_dataframes = {}
+    for dataset in DATASETS_TO_PROCESS:
+        raw_key = dataset["raw_key"]
+        filename = dataset["filename"]
+        logger.info("[+] Caricamento dataset raw: %s", filename)
+        #controllo se esiste la chiave
+        if raw_key not in raw_files:
+            logger.warning(f"[!] Chiave raw non trovata: {raw_key}")
+            continue
+
+        #controllo se esiste il file raw prima di apreire il dataset
+        if not os.path.exists(raw_files[raw_key]):
+            logger.warning(f"[!] File raw non trovato: {raw_files[raw_key]}")
+            continue
+        raw_df = pd.read_csv(raw_files[raw_key], keep_default_na=False)
+        raw_dataframes[raw_key] = raw_df
+    return raw_dataframes   
+
+def run_anonymization_stage(raw_dataframes, force_reanonymize=False):
+    """Esegue lo stage di k-anonimizzazione sui dati raw preparati."""
+    logger.info("=== FASE 3: Anonimizzazione vincolata (k >= 5) ===")
+    return anonymizer.run_anonymization_stage(
+        raw_dataframes,
+        DATASETS_TO_PROCESS,
+        DATA_ANONYMIZED_DIR,
+        PERSONAL_COUNT_COLUMNS,
+        k=5,
+        force_reanonymize=force_reanonymize
+    )
+
+
+def run_cleaning_stage(raw_dataframes):
+    """Esegue separatamente pulizia e mapping ontologico sugli output anonimizzati."""
+    logger.info("=== FASE 2: Pulizia e mapping ontologico ===")
+
+    return clean_and_map.run_cleaning_stage(
+        raw_dataframes,
+        DATASETS_TO_PROCESS,
+        DATA_CLEANED_DIR,
+        BANDO_RENAME_PATH
+    )
+
+
+def run_deployment_stage(processed_files):
+    """
+    Fase 5: Pubblicazione dei dataset CSV e dei vocabolari controllati.
+    """
+    logger.info("=== FASE 5: Pubblicazione dei dataset e dei vocabolari ===")
+    original_csvs = []
+    published_csvs = []
+    vocabularies_path = os.path.join(DATA_PUBLISH_DIR, "vocabolari-scu.jsonld")
+    map = []
+        
+    # creo il vocabolario controllato per ogni dataset pubblicato
+    for filename, src_path in processed_files.items():
+        if not os.path.isfile(src_path):
+            raise FileNotFoundError(f"Dataset elaborato non trovato: {src_path}")
+        original_csvs.append(src_path)
+        
+
+    map, path = generate_controlled_vocabularies(original_csvs, vocabularies_path)    
+    # copio i file CSV elaborati nella cartella di pubblicazione e mappo le colonne con gli slug del vocabolario controllato
+
+    for filename, src_path in processed_files.items():
+        if not os.path.isfile(src_path):
+            raise FileNotFoundError(f"Dataset elaborato non trovato: {src_path}")
+
+        dest_csv = os.path.join(DATA_PUBLISH_DIR, filename)
+        dataframe = pd.read_csv(src_path, keep_default_na=False)
+        for vocab in map:
+            if vocab["column"] in dataframe.columns:
+                #mappa nella colonna column, dove trovi il valore mapping(value) mette mapping(slug) al posto del value
+                dataframe.replace({vocab["column"]: dict(vocab["mapping"])}, inplace=True)
+
+        # rimappo le colonne booleane a true/false in minuscolo
+        bool_cols = dataframe.select_dtypes(include=["bool", "boolean"]).columns
+        for col in bool_cols:
+            dataframe[col] = dataframe[col].map({True: "true", False: "false"})
+            
+        logger.info(f"[+] Pubblicazione CSV: {filename} -> {dest_csv}")
+        dataframe.to_csv(dest_csv, index=False, encoding="utf-8")
+        published_csvs.append(dest_csv)
+
+    
+    logger.info(f"[+] Vocabolari controllati generati: {vocabularies_path}")
+    logger.info("=== PIPELINE OPEN DATA COMPLETATA CON SUCCESSO! ===")
+    logger.info(f"Dataset e vocabolari scritti nella cartella di pubblicazione: {DATA_PUBLISH_DIR}")
+
+    # genera RDF per i dataset pubblicati
+    try:
+        
+        rdf_generator.generate_rdf_for_published_datasets(published_csvs, vocabularies_path, DATA_PUBLISH_DIR)
+    except ImportError:
+        logger.warning("Modulo 'rdf_generator' non trovato. La generazione RDF dei dataset pubblicati è stata saltata.")
+
+
+# =============================================================================
+# MAIN ENTRYPOINT
+# =============================================================================
+
+def main():
+    parser = argparse.ArgumentParser(description="Pipeline ETL Open Data - Dipartimento Politiche Giovanili")
+    parser.add_argument("--force-extract", action="store_true", help="Forza la ri-esecutiva delle query SQL sui gestionali")
+    args = parser.parse_args()
+    #delete old log file if exists
+    if os.path.exists("pipeline_execution.log"):
+        #se è lockato, non posso cancellarlo, quindi cancello tutto il contenuto
+        try:
+            os.remove("pipeline_execution.log")
+        except PermissionError:
+            with open("pipeline_execution.log", "w") as f:
+                f.write("")
+    
+    logger.info("===============================================================================")
+    logger.info(f"AVVIO PIPELINE DATAOPS - Timestamp: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    logger.info("===============================================================================")
+    
+    check_environment()
+    raw_files = run_extraction_stage(force_reextract=args.force_extract)
+    raw_dataframes = load_and_prepare_raw_datasets(raw_files)
+    cleaned_data, processed_files = run_cleaning_stage(raw_dataframes)
+    anonym_dataframe, processed_files = run_anonymization_stage(cleaned_data)
+    run_quality_assurance_stage(processed_files)
+    run_deployment_stage(processed_files)
+
+
+if __name__ == "__main__":
+    main()
