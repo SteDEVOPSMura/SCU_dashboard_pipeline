@@ -3,7 +3,10 @@
   "@id": "https://w3id.org/italia/scu/data/dataset-progetti",
   "@type": "Table",
   "rdfs:seeAlso": {
-    "@type": ["qb:DataSet", "dcat:Dataset"]
+    "@type": [
+      "qb:DataSet",
+      "dcat:Dataset"
+    ]
   },
   "url": "Progetti.csv",
   "http://purl.org/dc/terms/title": "Progetti di Servizio Civile Universale per bando, ente, sede, ambito e settore",
@@ -78,7 +81,7 @@
             "@id": "https://w3id.org/italia/onto/CLV/Region"
           },
           "qb:codeList": {
-            "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions"
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#regione-sede-scu"
           },
           "rdfs:range": {
             "@id": "http://www.w3.org/2004/02/skos/core#Concept"
@@ -187,7 +190,7 @@
         "required": true,
         "datatype": "string",
         "propertyUrl": "https://w3id.org/italia/scu/onto/dimRegioneSede",
-        "valueUrl": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/{regione_sede}"
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#regione-sede-{regione_sede}"
       },
       {
         "name": "ambito_azione",

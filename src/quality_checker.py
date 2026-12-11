@@ -24,10 +24,10 @@ CONTROLLED_VALUES = {
 }
 
 K_ANONYMITY_MEASURES = {
-    "Candidature_anon.csv": "num_domande_presentate",
-    "Candidature_tipo_anon.csv": "num_domande_presentate",
-    "Volontari_anon.csv": "num_volontari",
-    "Volontari_tipo_anon.csv": "num_volontari",
+    "Candidature.csv": "num_domande_presentate",
+    "Candidature_tipo.csv": "num_domande_presentate",
+    "Volontari.csv": "num_volontari",
+    "Volontari_tipo.csv": "num_volontari",
 }
 
 INTEGER_COLUMNS = {

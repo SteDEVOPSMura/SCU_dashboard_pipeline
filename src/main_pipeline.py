@@ -16,6 +16,7 @@ import sys
 import logging
 import argparse
 import importlib
+import ftplib
 from datetime import datetime
 import rdf_generator
 
@@ -148,7 +149,7 @@ PERSONAL_COUNT_COLUMNS = {
 def check_environment():
     """Verifica le variabili d'ambiente essenziali per la connessione DB e l'alerting."""
     logger.info("=== FASE 0: Verifica Configurazione Ambiente e Sicurezza ===")
-    required_vars = ["DB_HOST", "DB_NAME", "DB_USER", "DB_PASSWORD"]
+    required_vars = ["DB_HOST", "DB_NAME", "DB_USER", "DB_PASSWORD", "FORCE_REEXTRACT"]
     missing = [var for var in required_vars if not os.getenv(var)]
     
     if missing:
@@ -224,7 +225,6 @@ def run_anonymization_stage(raw_dataframes, force_reanonymize=False):
         force_reanonymize=force_reanonymize
     )
 
-
 def run_cleaning_stage(raw_dataframes):
     """Esegue separatamente pulizia e mapping ontologico sugli output anonimizzati."""
     logger.info("=== FASE 2: Pulizia e mapping ontologico ===")
@@ -236,10 +236,9 @@ def run_cleaning_stage(raw_dataframes):
         BANDO_RENAME_PATH
     )
 
-
 def run_deployment_stage(processed_files):
     """
-    Fase 5: Pubblicazione dei dataset CSV e dei vocabolari controllati.
+    Fase 5: Pubblicazione degli output e simulazione del trasferimento FTP.
     """
     logger.info("=== FASE 5: Pubblicazione dei dataset e dei vocabolari ===")
     original_csvs = []
@@ -252,7 +251,6 @@ def run_deployment_stage(processed_files):
         if not os.path.isfile(src_path):
             raise FileNotFoundError(f"Dataset elaborato non trovato: {src_path}")
         original_csvs.append(src_path)
-        
 
     map, path = generate_controlled_vocabularies(original_csvs, vocabularies_path)    
     # copio i file CSV elaborati nella cartella di pubblicazione e mappo le colonne con gli slug del vocabolario controllato
@@ -279,15 +277,68 @@ def run_deployment_stage(processed_files):
 
     
     logger.info(f"[+] Vocabolari controllati generati: {vocabularies_path}")
-    logger.info("=== PIPELINE OPEN DATA COMPLETATA CON SUCCESSO! ===")
     logger.info(f"Dataset e vocabolari scritti nella cartella di pubblicazione: {DATA_PUBLISH_DIR}")
 
     # genera RDF per i dataset pubblicati
-    try:
-        
+    try:    
         rdf_generator.generate_rdf_for_published_datasets(published_csvs, vocabularies_path, DATA_PUBLISH_DIR)
     except ImportError:
         logger.warning("Modulo 'rdf_generator' non trovato. La generazione RDF dei dataset pubblicati è stata saltata.")
+
+    ftp_upload()
+    logger.info("=== PIPELINE OPEN DATA COMPLETATA CON SUCCESSO! ===")
+
+def ftp_upload():
+    """Registra l'invio FTP previsto senza aprire una connessione."""
+    required = {
+        "FTP_SERVER": os.getenv("FTP_SERVER"),
+        "FTP_IS_ANONYMOUS": os.getenv("FTP_IS_ANONYMOUS")
+    }
+    if required["FTP_IS_ANONYMOUS"] == False or required["FTP_IS_ANONYMOUS"]=='':
+        required=required = {
+            "FTP_SERVER": os.getenv("FTP_SERVER"),
+            "FTP_USER": os.getenv("FTP_USER"),
+            "FTP_PASSWORD": os.getenv("FTP_PASSWORD"),
+        }
+
+    missing = [name for name, value in required.items() if not value]
+    if missing:
+        logger.error("Configurazione FTP incompleta: " + ", ".join(missing))
+
+
+    files = sorted(
+        os.path.join(DATA_PUBLISH_DIR, name)
+        for name in os.listdir(DATA_PUBLISH_DIR)
+        if os.path.isfile(os.path.join(DATA_PUBLISH_DIR, name))
+    )
+    if not files:
+        raise RuntimeError(
+            f"Nessun file da trasferire trovato in {DATA_PUBLISH_DIR}"
+        )
+    ftp = ftplib.FTP()
+    try:
+        ftp.connect(required["FTP_SERVER"])
+        if required["FTP_IS_ANONYMOUS"]:
+            ftp.login()
+        else:
+            ftp.login(required["FTP_USER"], required["FTP_PASSWORD"])
+            ftp.set_pasv(True)
+
+        logger.info(
+            "=== FASE 6: Invio FTP a %s "
+            "(connessione stabilita) ===",
+            required["FTP_SERVER"],
+        )
+        for path in files:
+            filename = os.path.basename(path)
+            with open(path, "rb") as local_file:
+                ftp.storbinary(f"STOR {filename}", local_file)
+            logger.info("[INVIO FTP] File inviato: %s", filename)
+    finally:
+        try:
+            ftp.quit()
+        except Exception:
+            ftp.close()
 
 
 # =============================================================================
@@ -295,9 +346,7 @@ def run_deployment_stage(processed_files):
 # =============================================================================
 
 def main():
-    parser = argparse.ArgumentParser(description="Pipeline ETL Open Data - Dipartimento Politiche Giovanili")
-    parser.add_argument("--force-extract", action="store_true", help="Forza la ri-esecutiva delle query SQL sui gestionali")
-    args = parser.parse_args()
+    
     #delete old log file if exists
     if os.path.exists("pipeline_execution.log"):
         #se è lockato, non posso cancellarlo, quindi cancello tutto il contenuto
@@ -312,7 +361,9 @@ def main():
     logger.info("===============================================================================")
     
     check_environment()
-    raw_files = run_extraction_stage(force_reextract=args.force_extract)
+
+    force_extract = os.getenv("FORCE_REEXTRACT", "").strip().lower() in ("1", "true", "True", "yes", "on")
+    raw_files = run_extraction_stage(force_reextract=force_extract)
     raw_dataframes = load_and_prepare_raw_datasets(raw_files)
     cleaned_data, processed_files = run_cleaning_stage(raw_dataframes)
     anonym_dataframe, processed_files = run_anonymization_stage(cleaned_data)

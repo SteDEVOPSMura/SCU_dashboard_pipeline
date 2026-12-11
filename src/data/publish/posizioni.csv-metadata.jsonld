@@ -1,10 +1,12 @@
 {
   "@context": "http://www.w3.org/ns/csvw",
-   
   "@id": "https://w3id.org/italia/scu/data/dataset-posizioni",
   "@type": "Table",
   "rdfs:seeAlso": {
-    "@type": ["qb:DataSet", "dcat:Dataset"]
+    "@type": [
+      "qb:DataSet",
+      "dcat:Dataset"
+    ]
   },
   "url": "Posizioni.csv",
   "http://purl.org/dc/terms/title": "Posizioni di Servizio Civile Universale previste e posti riservati GMO per bando, sede, ente e settore",
@@ -62,7 +64,7 @@
             "@id": "https://w3id.org/italia/onto/CLV/Country"
           },
           "qb:codeList": {
-            "@id": "http://publications.europa.eu/resource/authority/country"
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#nazione-sede-scu"
           },
           "rdfs:range": {
             "@id": "http://www.w3.org/2004/02/skos/core#Concept"
@@ -82,7 +84,7 @@
             "@id": "https://w3id.org/italia/onto/CLV/Region"
           },
           "qb:codeList": {
-            "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions"
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#regione-sede-scu"
           },
           "rdfs:range": {
             "@id": "http://www.w3.org/2004/02/skos/core#Concept"
@@ -180,7 +182,7 @@
         "required": true,
         "datatype": "string",
         "propertyUrl": "https://w3id.org/italia/scu/onto/dimNazioneSede",
-        "valueUrl": "http://publications.europa.eu/resource/authority/country/{nazione_sede}"
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#nazione-sede-{nazione_sede}"
       },
       {
         "name": "regione_sede",
@@ -188,7 +190,7 @@
         "required": true,
         "datatype": "string",
         "propertyUrl": "https://w3id.org/italia/scu/onto/dimRegioneSede",
-        "valueUrl": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/{regione_sede}"
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#regione-sede-{regione_sede}"
       },
       {
         "name": "tipo_ente",

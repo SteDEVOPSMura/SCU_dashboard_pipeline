@@ -1521,6 +1521,4119 @@
         "@language": "it",
         "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
       }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-scu",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Nazione della sede"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": ""
+      },
+      "skos:notation": "",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ABW",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ABW"
+      },
+      "skos:notation": "ABW",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ABW"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-AFG",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "AFG"
+      },
+      "skos:notation": "AFG",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/AFG"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-AGO",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "AGO"
+      },
+      "skos:notation": "AGO",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/AGO"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-AIA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "AIA"
+      },
+      "skos:notation": "AIA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/AIA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ALA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ALA"
+      },
+      "skos:notation": "ALA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ALA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ALB",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ALB"
+      },
+      "skos:notation": "ALB",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ALB"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-AND",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "AND"
+      },
+      "skos:notation": "AND",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/AND"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ANT",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ANT"
+      },
+      "skos:notation": "ANT",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ANT"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ARE",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ARE"
+      },
+      "skos:notation": "ARE",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ARE"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ARG",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ARG"
+      },
+      "skos:notation": "ARG",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ARG"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ARM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ARM"
+      },
+      "skos:notation": "ARM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ARM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ASM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ASM"
+      },
+      "skos:notation": "ASM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ASM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ATA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ATA"
+      },
+      "skos:notation": "ATA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ATA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ATF",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ATF"
+      },
+      "skos:notation": "ATF",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ATF"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ATG",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ATG"
+      },
+      "skos:notation": "ATG",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ATG"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ATN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ATN"
+      },
+      "skos:notation": "ATN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ATN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-AUS",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "AUS"
+      },
+      "skos:notation": "AUS",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/AUS"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-AUT",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "AUT"
+      },
+      "skos:notation": "AUT",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/AUT"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-AZE",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "AZE"
+      },
+      "skos:notation": "AZE",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/AZE"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BDI",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BDI"
+      },
+      "skos:notation": "BDI",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BDI"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BEL",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BEL"
+      },
+      "skos:notation": "BEL",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BEL"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BEN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BEN"
+      },
+      "skos:notation": "BEN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BEN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BES",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BES"
+      },
+      "skos:notation": "BES",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BES"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BFA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BFA"
+      },
+      "skos:notation": "BFA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BFA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BGD",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BGD"
+      },
+      "skos:notation": "BGD",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BGD"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BGR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BGR"
+      },
+      "skos:notation": "BGR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BGR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BHR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BHR"
+      },
+      "skos:notation": "BHR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BHR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BHS",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BHS"
+      },
+      "skos:notation": "BHS",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BHS"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BIH",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BIH"
+      },
+      "skos:notation": "BIH",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BIH"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BLM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BLM"
+      },
+      "skos:notation": "BLM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BLM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BLZ",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BLZ"
+      },
+      "skos:notation": "BLZ",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BLZ"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BMU",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BMU"
+      },
+      "skos:notation": "BMU",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BMU"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BOL",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BOL"
+      },
+      "skos:notation": "BOL",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BOL"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BRA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BRA"
+      },
+      "skos:notation": "BRA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BRA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BRB",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BRB"
+      },
+      "skos:notation": "BRB",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BRB"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BRN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BRN"
+      },
+      "skos:notation": "BRN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BRN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BTN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BTN"
+      },
+      "skos:notation": "BTN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BTN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BUR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BUR"
+      },
+      "skos:notation": "BUR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BUR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BVT",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BVT"
+      },
+      "skos:notation": "BVT",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BVT"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BWA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BWA"
+      },
+      "skos:notation": "BWA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BWA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-BYS",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BYS"
+      },
+      "skos:notation": "BYS",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/BYS"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CAF",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CAF"
+      },
+      "skos:notation": "CAF",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CAF"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CAN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CAN"
+      },
+      "skos:notation": "CAN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CAN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CCK",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CCK"
+      },
+      "skos:notation": "CCK",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CCK"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CHE",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CHE"
+      },
+      "skos:notation": "CHE",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CHE"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CHL",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CHL"
+      },
+      "skos:notation": "CHL",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CHL"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CHN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CHN"
+      },
+      "skos:notation": "CHN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CHN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CIV",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CIV"
+      },
+      "skos:notation": "CIV",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CIV"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CMR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CMR"
+      },
+      "skos:notation": "CMR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CMR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-COD",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "COD"
+      },
+      "skos:notation": "COD",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/COD"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-COG",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "COG"
+      },
+      "skos:notation": "COG",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/COG"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-COK",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "COK"
+      },
+      "skos:notation": "COK",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/COK"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-COL",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "COL"
+      },
+      "skos:notation": "COL",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/COL"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-COM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "COM"
+      },
+      "skos:notation": "COM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/COM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CPT",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CPT"
+      },
+      "skos:notation": "CPT",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CPT"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CPV",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CPV"
+      },
+      "skos:notation": "CPV",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CPV"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CRI",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CRI"
+      },
+      "skos:notation": "CRI",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CRI"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CRQ",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CRQ"
+      },
+      "skos:notation": "CRQ",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CRQ"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CTE",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CTE"
+      },
+      "skos:notation": "CTE",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CTE"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CUB",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CUB"
+      },
+      "skos:notation": "CUB",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CUB"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CUW",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CUW"
+      },
+      "skos:notation": "CUW",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CUW"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CXR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CXR"
+      },
+      "skos:notation": "CXR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CXR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CYM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CYM"
+      },
+      "skos:notation": "CYM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CYM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CYP",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CYP"
+      },
+      "skos:notation": "CYP",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CYP"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-CZE",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CZE"
+      },
+      "skos:notation": "CZE",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CZE"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-DDR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "DDR"
+      },
+      "skos:notation": "DDR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/DDR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-DEU",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "DEU"
+      },
+      "skos:notation": "DEU",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/DEU"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-DHY",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "DHY"
+      },
+      "skos:notation": "DHY",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/DHY"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-DJI",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "DJI"
+      },
+      "skos:notation": "DJI",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/DJI"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-DMA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "DMA"
+      },
+      "skos:notation": "DMA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/DMA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-DNK",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "DNK"
+      },
+      "skos:notation": "DNK",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/DNK"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-DOM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "DOM"
+      },
+      "skos:notation": "DOM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/DOM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-DZA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "DZA"
+      },
+      "skos:notation": "DZA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/DZA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ECU",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ECU"
+      },
+      "skos:notation": "ECU",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ECU"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-EGY",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "EGY"
+      },
+      "skos:notation": "EGY",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/EGY"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ERI",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ERI"
+      },
+      "skos:notation": "ERI",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ERI"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ESH",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ESH"
+      },
+      "skos:notation": "ESH",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ESH"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ESP",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ESP"
+      },
+      "skos:notation": "ESP",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ESP"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-EST",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "EST"
+      },
+      "skos:notation": "EST",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/EST"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ETH",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ETH"
+      },
+      "skos:notation": "ETH",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ETH"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-FIN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "FIN"
+      },
+      "skos:notation": "FIN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/FIN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-FJI",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "FJI"
+      },
+      "skos:notation": "FJI",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/FJI"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-FLK",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "FLK"
+      },
+      "skos:notation": "FLK",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/FLK"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-FRA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "FRA"
+      },
+      "skos:notation": "FRA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/FRA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-FRO",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "FRO"
+      },
+      "skos:notation": "FRO",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/FRO"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-FSM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "FSM"
+      },
+      "skos:notation": "FSM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/FSM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-FXX",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "FXX"
+      },
+      "skos:notation": "FXX",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/FXX"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GAB",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GAB"
+      },
+      "skos:notation": "GAB",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GAB"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GBR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GBR"
+      },
+      "skos:notation": "GBR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GBR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GEO",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GEO"
+      },
+      "skos:notation": "GEO",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GEO"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GGY",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GGY"
+      },
+      "skos:notation": "GGY",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GGY"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GHA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GHA"
+      },
+      "skos:notation": "GHA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GHA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GIB",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GIB"
+      },
+      "skos:notation": "GIB",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GIB"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GIN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GIN"
+      },
+      "skos:notation": "GIN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GIN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GLP",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GLP"
+      },
+      "skos:notation": "GLP",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GLP"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GMB",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GMB"
+      },
+      "skos:notation": "GMB",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GMB"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GNB",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GNB"
+      },
+      "skos:notation": "GNB",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GNB"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GNQ",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GNQ"
+      },
+      "skos:notation": "GNQ",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GNQ"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GRC",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GRC"
+      },
+      "skos:notation": "GRC",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GRC"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GRD",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GRD"
+      },
+      "skos:notation": "GRD",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GRD"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GRL",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GRL"
+      },
+      "skos:notation": "GRL",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GRL"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GTM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GTM"
+      },
+      "skos:notation": "GTM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GTM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GUF",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GUF"
+      },
+      "skos:notation": "GUF",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GUF"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GUM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GUM"
+      },
+      "skos:notation": "GUM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GUM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-GUY",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "GUY"
+      },
+      "skos:notation": "GUY",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/GUY"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-HKG",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "HKG"
+      },
+      "skos:notation": "HKG",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/HKG"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-HMD",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "HMD"
+      },
+      "skos:notation": "HMD",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/HMD"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-HND",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "HND"
+      },
+      "skos:notation": "HND",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/HND"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-HRV",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "HRV"
+      },
+      "skos:notation": "HRV",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/HRV"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-HTI",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "HTI"
+      },
+      "skos:notation": "HTI",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/HTI"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-HUN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "HUN"
+      },
+      "skos:notation": "HUN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/HUN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-HVO",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "HVO"
+      },
+      "skos:notation": "HVO",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/HVO"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-IDN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "IDN"
+      },
+      "skos:notation": "IDN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/IDN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-IMN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "IMN"
+      },
+      "skos:notation": "IMN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/IMN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-IND",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "IND"
+      },
+      "skos:notation": "IND",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/IND"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-IOT",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "IOT"
+      },
+      "skos:notation": "IOT",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/IOT"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-IRL",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "IRL"
+      },
+      "skos:notation": "IRL",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/IRL"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-IRN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "IRN"
+      },
+      "skos:notation": "IRN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/IRN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-IRQ",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "IRQ"
+      },
+      "skos:notation": "IRQ",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/IRQ"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ISL",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ISL"
+      },
+      "skos:notation": "ISL",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ISL"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ISR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ISR"
+      },
+      "skos:notation": "ISR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ISR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ITA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ITA"
+      },
+      "skos:notation": "ITA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ITA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-JAM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "JAM"
+      },
+      "skos:notation": "JAM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/JAM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-JEY",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "JEY"
+      },
+      "skos:notation": "JEY",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/JEY"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-JOR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "JOR"
+      },
+      "skos:notation": "JOR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/JOR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-JPN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "JPN"
+      },
+      "skos:notation": "JPN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/JPN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-JTN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "JTN"
+      },
+      "skos:notation": "JTN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/JTN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-KAZ",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "KAZ"
+      },
+      "skos:notation": "KAZ",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/KAZ"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-KEN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "KEN"
+      },
+      "skos:notation": "KEN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/KEN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-KGZ",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "KGZ"
+      },
+      "skos:notation": "KGZ",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/KGZ"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-KHM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "KHM"
+      },
+      "skos:notation": "KHM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/KHM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-KIR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "KIR"
+      },
+      "skos:notation": "KIR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/KIR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-KNA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "KNA"
+      },
+      "skos:notation": "KNA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/KNA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-KOR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "KOR"
+      },
+      "skos:notation": "KOR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/KOR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-KWT",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "KWT"
+      },
+      "skos:notation": "KWT",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/KWT"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-LAO",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "LAO"
+      },
+      "skos:notation": "LAO",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LAO"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-LBN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "LBN"
+      },
+      "skos:notation": "LBN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LBN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-LBR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "LBR"
+      },
+      "skos:notation": "LBR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LBR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-LBY",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "LBY"
+      },
+      "skos:notation": "LBY",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LBY"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-LCA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "LCA"
+      },
+      "skos:notation": "LCA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LCA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-LIE",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "LIE"
+      },
+      "skos:notation": "LIE",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LIE"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-LKA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "LKA"
+      },
+      "skos:notation": "LKA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LKA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-LSO",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "LSO"
+      },
+      "skos:notation": "LSO",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LSO"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-LTU",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "LTU"
+      },
+      "skos:notation": "LTU",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LTU"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-LUX",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "LUX"
+      },
+      "skos:notation": "LUX",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-LVA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "LVA"
+      },
+      "skos:notation": "LVA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LVA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MAC",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MAC"
+      },
+      "skos:notation": "MAC",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MAC"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MAF",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MAF"
+      },
+      "skos:notation": "MAF",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MAF"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MAR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MAR"
+      },
+      "skos:notation": "MAR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MAR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MCO",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MCO"
+      },
+      "skos:notation": "MCO",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MCO"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MDA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MDA"
+      },
+      "skos:notation": "MDA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MDA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MDG",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MDG"
+      },
+      "skos:notation": "MDG",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MDG"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MDV",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MDV"
+      },
+      "skos:notation": "MDV",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MDV"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MEX",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MEX"
+      },
+      "skos:notation": "MEX",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MEX"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MHL",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MHL"
+      },
+      "skos:notation": "MHL",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MHL"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MID",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MID"
+      },
+      "skos:notation": "MID",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MID"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MKD",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MKD"
+      },
+      "skos:notation": "MKD",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MKD"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MLI",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MLI"
+      },
+      "skos:notation": "MLI",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MLI"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MLT",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MLT"
+      },
+      "skos:notation": "MLT",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MLT"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MMR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MMR"
+      },
+      "skos:notation": "MMR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MMR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MNE",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MNE"
+      },
+      "skos:notation": "MNE",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MNE"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MNG",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MNG"
+      },
+      "skos:notation": "MNG",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MNG"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MNP",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MNP"
+      },
+      "skos:notation": "MNP",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MNP"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MOZ",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MOZ"
+      },
+      "skos:notation": "MOZ",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MOZ"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MRT",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MRT"
+      },
+      "skos:notation": "MRT",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MRT"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MSR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MSR"
+      },
+      "skos:notation": "MSR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MSR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MTQ",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MTQ"
+      },
+      "skos:notation": "MTQ",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MTQ"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MUS",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MUS"
+      },
+      "skos:notation": "MUS",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MUS"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MWI",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MWI"
+      },
+      "skos:notation": "MWI",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MWI"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MYS",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MYS"
+      },
+      "skos:notation": "MYS",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MYS"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-MYT",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MYT"
+      },
+      "skos:notation": "MYT",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/MYT"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-NAM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "NAM"
+      },
+      "skos:notation": "NAM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/NAM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-NCL",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "NCL"
+      },
+      "skos:notation": "NCL",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/NCL"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-NER",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "NER"
+      },
+      "skos:notation": "NER",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/NER"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-NFK",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "NFK"
+      },
+      "skos:notation": "NFK",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/NFK"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-NGA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "NGA"
+      },
+      "skos:notation": "NGA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/NGA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-NHB",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "NHB"
+      },
+      "skos:notation": "NHB",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/NHB"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-NIC",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "NIC"
+      },
+      "skos:notation": "NIC",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/NIC"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-NIU",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "NIU"
+      },
+      "skos:notation": "NIU",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/NIU"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-NLD",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "NLD"
+      },
+      "skos:notation": "NLD",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/NLD"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-NOR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "NOR"
+      },
+      "skos:notation": "NOR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/NOR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-NPL",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "NPL"
+      },
+      "skos:notation": "NPL",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/NPL"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-NRU",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "NRU"
+      },
+      "skos:notation": "NRU",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/NRU"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-NTZ",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "NTZ"
+      },
+      "skos:notation": "NTZ",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/NTZ"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-NZL",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "NZL"
+      },
+      "skos:notation": "NZL",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/NZL"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-OMN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "OMN"
+      },
+      "skos:notation": "OMN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/OMN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PAK",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PAK"
+      },
+      "skos:notation": "PAK",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PAK"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PAN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PAN"
+      },
+      "skos:notation": "PAN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PAN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PCI",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PCI"
+      },
+      "skos:notation": "PCI",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PCI"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PCN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PCN"
+      },
+      "skos:notation": "PCN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PCN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PCZ",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PCZ"
+      },
+      "skos:notation": "PCZ",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PCZ"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PER",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PER"
+      },
+      "skos:notation": "PER",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PER"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PHL",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PHL"
+      },
+      "skos:notation": "PHL",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PHL"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PLW",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PLW"
+      },
+      "skos:notation": "PLW",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PLW"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PNG",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PNG"
+      },
+      "skos:notation": "PNG",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PNG"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-POL",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "POL"
+      },
+      "skos:notation": "POL",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/POL"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PRI",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PRI"
+      },
+      "skos:notation": "PRI",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PRI"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PRK",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PRK"
+      },
+      "skos:notation": "PRK",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PRK"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PRT",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PRT"
+      },
+      "skos:notation": "PRT",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PRT"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PRY",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PRY"
+      },
+      "skos:notation": "PRY",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PRY"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PSE",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PSE"
+      },
+      "skos:notation": "PSE",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PSE"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PUS",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PUS"
+      },
+      "skos:notation": "PUS",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PUS"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-PYF",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PYF"
+      },
+      "skos:notation": "PYF",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/PYF"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-QAT",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "QAT"
+      },
+      "skos:notation": "QAT",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/QAT"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-REU",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "REU"
+      },
+      "skos:notation": "REU",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/REU"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-RHO",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "RHO"
+      },
+      "skos:notation": "RHO",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/RHO"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ROU",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ROU"
+      },
+      "skos:notation": "ROU",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ROU"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-RUS",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "RUS"
+      },
+      "skos:notation": "RUS",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/RUS"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-RWA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "RWA"
+      },
+      "skos:notation": "RWA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/RWA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SAU",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SAU"
+      },
+      "skos:notation": "SAU",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SAU"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SCG",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SCG"
+      },
+      "skos:notation": "SCG",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SCG"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SDN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SDN"
+      },
+      "skos:notation": "SDN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SDN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SEN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SEN"
+      },
+      "skos:notation": "SEN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SEN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SGP",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SGP"
+      },
+      "skos:notation": "SGP",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SGP"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SGS",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SGS"
+      },
+      "skos:notation": "SGS",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SGS"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SHN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SHN"
+      },
+      "skos:notation": "SHN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SHN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SJM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SJM"
+      },
+      "skos:notation": "SJM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SJM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SLB",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SLB"
+      },
+      "skos:notation": "SLB",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SLB"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SLE",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SLE"
+      },
+      "skos:notation": "SLE",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SLE"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SLV",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SLV"
+      },
+      "skos:notation": "SLV",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SLV"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SMR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SMR"
+      },
+      "skos:notation": "SMR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SMR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SOM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SOM"
+      },
+      "skos:notation": "SOM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SOM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SPM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SPM"
+      },
+      "skos:notation": "SPM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SPM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SRB",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SRB"
+      },
+      "skos:notation": "SRB",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SRB"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SSD",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SSD"
+      },
+      "skos:notation": "SSD",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SSD"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-STP",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "STP"
+      },
+      "skos:notation": "STP",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/STP"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SUN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SUN"
+      },
+      "skos:notation": "SUN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SUN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SUPPRESSED",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      },
+      "skos:notation": "SUPPRESSED",
+      "skos:definition": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SUR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SUR"
+      },
+      "skos:notation": "SUR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SUR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SVK",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SVK"
+      },
+      "skos:notation": "SVK",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SVK"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SVN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SVN"
+      },
+      "skos:notation": "SVN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SVN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SWE",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SWE"
+      },
+      "skos:notation": "SWE",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SWE"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SWZ",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SWZ"
+      },
+      "skos:notation": "SWZ",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SWZ"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SXM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SXM"
+      },
+      "skos:notation": "SXM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SXM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SYC",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SYC"
+      },
+      "skos:notation": "SYC",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SYC"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-SYR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SYR"
+      },
+      "skos:notation": "SYR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/SYR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-TCA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TCA"
+      },
+      "skos:notation": "TCA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/TCA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-TCD",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TCD"
+      },
+      "skos:notation": "TCD",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/TCD"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-TGO",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TGO"
+      },
+      "skos:notation": "TGO",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/TGO"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-THA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "THA"
+      },
+      "skos:notation": "THA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/THA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-TJK",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TJK"
+      },
+      "skos:notation": "TJK",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/TJK"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-TKL",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TKL"
+      },
+      "skos:notation": "TKL",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/TKL"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-TKM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TKM"
+      },
+      "skos:notation": "TKM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/TKM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-TLS",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TLS"
+      },
+      "skos:notation": "TLS",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/TLS"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-TMP",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TMP"
+      },
+      "skos:notation": "TMP",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/TMP"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-TON",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TON"
+      },
+      "skos:notation": "TON",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/TON"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-TTO",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TTO"
+      },
+      "skos:notation": "TTO",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/TTO"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-TUN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TUN"
+      },
+      "skos:notation": "TUN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/TUN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-TUR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TUR"
+      },
+      "skos:notation": "TUR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/TUR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-TUV",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TUV"
+      },
+      "skos:notation": "TUV",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/TUV"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-TWN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TWN"
+      },
+      "skos:notation": "TWN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/TWN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-TZA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TZA"
+      },
+      "skos:notation": "TZA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/TZA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-UGA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "UGA"
+      },
+      "skos:notation": "UGA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/UGA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-UKR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "UKR"
+      },
+      "skos:notation": "UKR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/UKR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-UMI",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "UMI"
+      },
+      "skos:notation": "UMI",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/UMI"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-URY",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "URY"
+      },
+      "skos:notation": "URY",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/URY"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-USA",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "USA"
+      },
+      "skos:notation": "USA",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/USA"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-UZB",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "UZB"
+      },
+      "skos:notation": "UZB",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/UZB"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-VAT",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "VAT"
+      },
+      "skos:notation": "VAT",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/VAT"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-VCT",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "VCT"
+      },
+      "skos:notation": "VCT",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/VCT"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-VDR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "VDR"
+      },
+      "skos:notation": "VDR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/VDR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-VEN",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "VEN"
+      },
+      "skos:notation": "VEN",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/VEN"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-VGB",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "VGB"
+      },
+      "skos:notation": "VGB",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/VGB"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-VIR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "VIR"
+      },
+      "skos:notation": "VIR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/VIR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-VNM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "VNM"
+      },
+      "skos:notation": "VNM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/VNM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-VUT",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "VUT"
+      },
+      "skos:notation": "VUT",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/VUT"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-WAK",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "WAK"
+      },
+      "skos:notation": "WAK",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/WAK"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-WLF",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "WLF"
+      },
+      "skos:notation": "WLF",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/WLF"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-WSM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "WSM"
+      },
+      "skos:notation": "WSM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/WSM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-XKX",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "XKX"
+      },
+      "skos:notation": "XKX",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/XKX"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-YEM",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "YEM"
+      },
+      "skos:notation": "YEM",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/YEM"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-YMD",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "YMD"
+      },
+      "skos:notation": "YMD",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/YMD"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-YUG",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "YUG"
+      },
+      "skos:notation": "YUG",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/YUG"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ZAF",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ZAF"
+      },
+      "skos:notation": "ZAF",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ZAF"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ZAR",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ZAR"
+      },
+      "skos:notation": "ZAR",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ZAR"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ZMB",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ZMB"
+      },
+      "skos:notation": "ZMB",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ZMB"
+      }
+    },
+    {
+      "@id": "scu-voc:nazione-sede-ZWE",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:nazione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ZWE"
+      },
+      "skos:notation": "ZWE",
+      "skos:exactMatch": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ZWE"
+      }
+    },
+    {
+      "@id": "scu-voc:regione-sede-scu",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Regione della sede"
+      }
+    },
+    {
+      "@id": "scu-voc:regione-sede-01",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PIEMONTE"
+      },
+      "skos:notation": "01"
+    },
+    {
+      "@id": "scu-voc:regione-sede-02",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "VALLE D'AOSTA"
+      },
+      "skos:notation": "02"
+    },
+    {
+      "@id": "scu-voc:regione-sede-03",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "LOMBARDIA"
+      },
+      "skos:notation": "03"
+    },
+    {
+      "@id": "scu-voc:regione-sede-04",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PROVINCIA AUTONOMA DI TRENTO"
+      },
+      "skos:notation": "04"
+    },
+    {
+      "@id": "scu-voc:regione-sede-05",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "VENETO"
+      },
+      "skos:notation": "05"
+    },
+    {
+      "@id": "scu-voc:regione-sede-06",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "FRIULI VENEZIA GIULIA"
+      },
+      "skos:notation": "06"
+    },
+    {
+      "@id": "scu-voc:regione-sede-07",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "LIGURIA"
+      },
+      "skos:notation": "07"
+    },
+    {
+      "@id": "scu-voc:regione-sede-08",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "EMILIA ROMAGNA"
+      },
+      "skos:notation": "08"
+    },
+    {
+      "@id": "scu-voc:regione-sede-09",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "TOSCANA"
+      },
+      "skos:notation": "09"
+    },
+    {
+      "@id": "scu-voc:regione-sede-10",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "UMBRIA"
+      },
+      "skos:notation": "10"
+    },
+    {
+      "@id": "scu-voc:regione-sede-11",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MARCHE"
+      },
+      "skos:notation": "11"
+    },
+    {
+      "@id": "scu-voc:regione-sede-12",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "LAZIO"
+      },
+      "skos:notation": "12"
+    },
+    {
+      "@id": "scu-voc:regione-sede-13",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "ABRUZZO"
+      },
+      "skos:notation": "13"
+    },
+    {
+      "@id": "scu-voc:regione-sede-14",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "MOLISE"
+      },
+      "skos:notation": "14"
+    },
+    {
+      "@id": "scu-voc:regione-sede-15",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CAMPANIA"
+      },
+      "skos:notation": "15"
+    },
+    {
+      "@id": "scu-voc:regione-sede-16",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "PUGLIA"
+      },
+      "skos:notation": "16"
+    },
+    {
+      "@id": "scu-voc:regione-sede-17",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "BASILICATA"
+      },
+      "skos:notation": "17"
+    },
+    {
+      "@id": "scu-voc:regione-sede-18",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "CALABRIA"
+      },
+      "skos:notation": "18"
+    },
+    {
+      "@id": "scu-voc:regione-sede-19",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SICILIA"
+      },
+      "skos:notation": "19"
+    },
+    {
+      "@id": "scu-voc:regione-sede-20",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SARDEGNA"
+      },
+      "skos:notation": "20"
+    },
+    {
+      "@id": "scu-voc:regione-sede-_Z",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "NON DISPONIBILE"
+      },
+      "skos:notation": "_Z"
+    },
+    {
+      "@id": "scu-voc:regione-sede-SUPPRESSED",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:regione-sede-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      },
+      "skos:notation": "SUPPRESSED",
+      "skos:definition": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-scu",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Anno di nascita"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1991",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1991"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1992",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1992"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1993",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1993"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1994",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1994"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1995",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1995"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1996",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1996"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1997",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1997"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1998",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1998"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1999",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1999"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2000",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2000"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2001",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2001"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2002",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2002"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2003",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2003"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2004",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2004"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2005",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2005"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2006",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2006"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2007",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2007"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2008",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2008"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-suppressed",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SUPPRESSED"
+      },
+      "skos:definition": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      }
+    },
+    {
+      "@id": "scu-voc:tipologia-gmo-scu",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Tipologia GMO"
+      }
+    },
+    {
+      "@id": "scu-voc:tipologia-gmo-bassa-scolarizzazione",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:tipologia-gmo-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Bassa scolarizzazione"
+      }
+    },
+    {
+      "@id": "scu-voc:tipologia-gmo-care-leavers",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:tipologia-gmo-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Care leavers"
+      }
+    },
+    {
+      "@id": "scu-voc:tipologia-gmo-difficolta-economiche",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:tipologia-gmo-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Difficoltà Economiche"
+      }
+    },
+    {
+      "@id": "scu-voc:tipologia-gmo-disabilita",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:tipologia-gmo-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Disabilità"
+      }
+    },
+    {
+      "@id": "scu-voc:tipologia-gmo-giovani-con-temporanea-fragilita-personale-o-sociale",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:tipologia-gmo-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Giovani con temporanea fragilità personale o sociale"
+      }
+    },
+    {
+      "@id": "scu-voc:tipologia-gmo-non-definito",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:tipologia-gmo-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Non Definito"
+      }
+    },
+    {
+      "@id": "scu-voc:tipologia-gmo-suppressed",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:tipologia-gmo-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SUPPRESSED"
+      },
+      "skos:definition": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      }
     }
   ]
 }

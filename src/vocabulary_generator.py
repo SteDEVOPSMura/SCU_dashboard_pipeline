@@ -12,6 +12,22 @@ VOCABULARY_NAMESPACE = (
     "vocabolari-scu.jsonld#"
 )
 
+import country_reference
+ 
+EU_COUNTRY_BASE = "http://publications.europa.eu/resource/authority/country"
+SUPPRESSED_DEF = "Valore soppresso per tutela della riservatezza (k-anonimato)"
+ 
+# codice regione -> nome (inverto il dizionario nome -> codice)
+_REGION_LABELS = {
+    code: name
+    for name, code in country_reference.ITALIAN_REGION_CODES_BY_NAME.items()
+}
+_REGION_CODES = tuple(sorted(_REGION_LABELS))
+ 
+# codici nazione (alfa-3, come nei CSV pubblicati)
+_COUNTRY_CODES = tuple(sorted(country_reference.ISO_COUNTRY_CODES))
+ 
+
 
 @dataclass(frozen=True)
 class Vocabulary:
@@ -88,7 +104,7 @@ VOCABULARIES = (
                column="settore_intervento",
                markers={"SUPPRESSED": "Valore soppresso per tutela della riservatezza (k-anonimato)"}
                    
-               ),   # nome da verificare
+               ),   
     Vocabulary("area-intervento-scu",
                "Area di intervento",
                "area-intervento",
@@ -266,7 +282,50 @@ VOCABULARIES = (
                    },
                    closed=True,
                    markers={"SUPPRESSED": "Valore soppresso per tutela della riservatezza (k-anonimato)"}
-                    )
+                    ),
+
+
+    
+    Vocabulary("nazione-sede-scu",
+               "Nazione della sede",
+               "nazione-sede",
+               column="nazione_sede",
+               static_values=_COUNTRY_CODES + ("SUPPRESSED",),
+               closed=True,
+               labels={"SUPPRESSED": SUPPRESSED_DEF},
+               matches={c: ("exactMatch", f"{EU_COUNTRY_BASE}/{c}")
+                        for c in _COUNTRY_CODES},
+               markers={"SUPPRESSED": SUPPRESSED_DEF}
+               ),
+ 
+    Vocabulary("regione-sede-scu",
+               "Regione della sede",
+               "regione-sede",
+               column="regione_sede",
+               static_values=_REGION_CODES + ("SUPPRESSED",),
+               closed=True,
+               labels={**_REGION_LABELS, "SUPPRESSED": SUPPRESSED_DEF},
+               markers={"SUPPRESSED": SUPPRESSED_DEF}
+               ),
+ 
+    # Anni: nessun static_values, i valori si ricavano dal CSV come per "bando"
+    
+ 
+    Vocabulary("anno-nascita-scu",
+               "Anno di nascita",
+               "anno-nascita",
+               column="anno_nascita",
+               markers={"SUPPRESSED": SUPPRESSED_DEF}
+               ),
+ 
+    
+    # Tipologia GMO (categorie): valori ricavati dal CSV
+    Vocabulary("tipologia-gmo-scu",
+               "Tipologia GMO",
+               "tipologia-gmo",
+               column="tipologia_gmo",
+               markers={"SUPPRESSED": SUPPRESSED_DEF}
+               ),
 )
 
 

@@ -3,7 +3,10 @@
   "@id": "https://w3id.org/italia/scu/data/dataset-volontari",
   "@type": "Table",
   "rdfs:seeAlso": {
-    "@type": ["qb:DataSet", "dcat:Dataset"]
+    "@type": [
+      "qb:DataSet",
+      "dcat:Dataset"
+    ]
   },
   "url": "Volontari.csv",
   "http://purl.org/dc/terms/title": "Operatori volontari del Servizio Civile Universale per bando, ente, sede e stato di servizio",
@@ -101,7 +104,7 @@
             "@id": "https://w3id.org/italia/onto/CLV/Country"
           },
           "qb:codeList": {
-            "@id": "http://publications.europa.eu/resource/authority/country"
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#nazione-sede-scu"
           },
           "rdfs:range": {
             "@id": "http://www.w3.org/2004/02/skos/core#Concept"
@@ -121,7 +124,7 @@
             "@id": "https://w3id.org/italia/onto/CLV/Region"
           },
           "qb:codeList": {
-            "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions"
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#regione-sede-scu"
           },
           "rdfs:range": {
             "@id": "http://www.w3.org/2004/02/skos/core#Concept"
@@ -146,11 +149,20 @@
         "@type": "qb:ComponentSpecification",
         "qb:dimension": {
           "@id": "https://w3id.org/italia/scu/onto/dimTipologiaGMO",
-          "@type": "qb:DimensionProperty",
-          "rdfs:label": "Tipologia di minore opportunità"
-        },
-        "qb:concept": {
-          "@id": "http://eurovoc.europa.eu/2873"
+          "@type": [
+            "qb:DimensionProperty",
+            "qb:CodedProperty"
+          ],
+          "rdfs:label": "Tipologia di minore opportunità",
+          "qb:codeList": {
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#tipologia-gmo-scu"
+          },
+          "rdfs:range": {
+            "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+          },
+          "qb:concept": {
+            "@id": "http://eurovoc.europa.eu/2873"
+          }
         }
       },
       {
@@ -217,7 +229,7 @@
         "required": true,
         "datatype": "string",
         "propertyUrl": "https://w3id.org/italia/scu/onto/dimNazioneSede",
-        "valueUrl": "http://publications.europa.eu/resource/authority/country/{nazione_sede}"
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#nazione-sede-{nazione_sede}"
       },
       {
         "name": "regione_sede",
@@ -225,7 +237,7 @@
         "required": true,
         "datatype": "string",
         "propertyUrl": "https://w3id.org/italia/scu/onto/dimRegioneSede",
-        "valueUrl": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/{regione_sede}"
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#regione-sede-{regione_sede}"
       },
       {
         "name": "gmo",
@@ -239,7 +251,8 @@
         "titles": "Tipologia gmo",
         "required": true,
         "datatype": "string",
-        "propertyUrl": "https://w3id.org/italia/scu/onto/dimTipologiaGMO"
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimTipologiaGMO",
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#tipologia-gmo-{tipologia_gmo}"
       },
       {
         "name": "stato_volontario",

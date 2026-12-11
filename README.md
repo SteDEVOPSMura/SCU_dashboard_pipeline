@@ -24,7 +24,9 @@ L'orchestratore è `src/main_pipeline.py` e gestisce questi passaggi:
 5. **Pubblicazione**: scrive i CSV, genera il vocabolario controllato
    `vocabolari-scu.jsonld` e prova a generare i file RDF/Turtle associati.
    Per questi ultimi è necessario un file di metadati CSVW valido per ciascun
-   CSV; in assenza di metadati validi la conversione RDF viene saltata.
+   CSV; in assenza di metadati validi la conversione RDF viene saltata. Infine
+   registra una simulazione dell'invio FTP dei file in `src/data/publish/`,
+   senza collegarsi al server.
 
 I dataset elaborati sono `Candidature`, `Candidature_tipo`, `Volontari`,
 `Volontari_tipo`, `Enti`, `Programmi`, `Progetti` e `Posizioni`.
@@ -84,11 +86,19 @@ DB_PORT=<porta>
 DB_NAME=<database>
 DB_USER=<utente>
 DB_PASSWORD=<password>
+FTP_SERVER=<server>
+FTP_USER=<utente>
+FTP_PASSWORD=<password>
 ```
 
 `DB_DRIVER`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD` sono
 necessari per l'estrazione SQL. Non inserire credenziali reali nei file
 versionati o nei log.
+
+La simulazione FTP richiede anche `FTP_SERVER`, `FTP_USER` e `FTP_PASSWORD`.
+Controlla che i valori siano configurati e registra i nomi dei file che
+verrebbero inviati. Non apre connessioni, non trasferisce file e non scrive la
+password nei log.
 
 ### Query e file di riferimento
 

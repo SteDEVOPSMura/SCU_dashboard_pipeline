@@ -3,7 +3,10 @@
   "@id": "https://w3id.org/italia/scu/data/dataset-volontari-tipo",
   "@type": "Table",
   "rdfs:seeAlso": {
-    "@type": ["qb:DataSet", "dcat:Dataset"]
+    "@type": [
+      "qb:DataSet",
+      "dcat:Dataset"
+    ]
   },
   "url": "Volontari_tipo.csv",
   "http://purl.org/dc/terms/title": "Operatori volontari del Servizio Civile Universale per profilo anagrafico, titolo di studio e GMO",
@@ -109,13 +112,16 @@
         "@type": "qb:ComponentSpecification",
         "qb:dimension": {
           "@id": "https://w3id.org/italia/scu/onto/dimAnnoNascita",
-          "@type": "qb:DimensionProperty",
+          "@type": [
+            "qb:DimensionProperty",
+            "qb:CodedProperty"
+          ],
           "rdfs:label": "Anno di nascita",
-          "rdfs:subPropertyOf": {
-            "@id": "https://w3id.org/italia/onto/CPV/dateOfBirth"
-          },
           "rdfs:range": {
-            "@id": "xsd:gYear"
+            "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+          },
+          "qb:codeList": {
+            "@id": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#anno-nascita-scu"
           }
         }
       },
@@ -211,8 +217,9 @@
         "name": "anno_nascita",
         "titles": "Anno nascita",
         "required": true,
-        "datatype": "gYear",
-        "propertyUrl": "https://w3id.org/italia/scu/onto/dimAnnoNascita"
+        "datatype": "string",
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimAnnoNascita",
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#anno-nascita-{anno_nascita}"
       },
       {
         "name": "titolo_studio",
