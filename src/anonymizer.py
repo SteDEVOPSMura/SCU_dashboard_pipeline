@@ -110,6 +110,48 @@ def _column_similarity(cand_col: np.ndarray, target_val, other_label: str, alt_b
 
     return np.where(exact_match, 1.0, np.where(near_alt, alt_bonus, 0.0))
 
+
+def _passes_k_threshold(dataframe, filename, count_col, k):
+    if dataframe.empty:
+        logger.error(
+            "Controllo k>=%d non superato per %s: dataset vuoto. "
+            "File anonimizzato non creato o riutilizzato.",
+            k,
+            filename,
+        )
+        return False
+    if count_col not in dataframe.columns:
+        logger.error(
+            "Controllo k>=%d non eseguibile per %s: colonna '%s' mancante. "
+            "File anonimizzato non creato o riutilizzato.",
+            k,
+            filename,
+            count_col,
+        )
+        return False
+
+    counts = pd.to_numeric(dataframe[count_col], errors="coerce")
+    valid_counts = counts.map(
+        lambda value: (
+            pd.notna(value)
+            and np.isfinite(value)
+            and value >= k
+            and value % 1 == 0
+        )
+    )
+    if not valid_counts.all():
+        logger.error(
+            "Controllo k>=%d non superato per %s: %d conteggi non validi "
+            "(minimo=%s). File anonimizzato non creato o riutilizzato.",
+            k,
+            filename,
+            int((~valid_counts).sum()),
+            counts.min(),
+        )
+        return False
+    return True
+
+
 def run_anonymization_stage(
     raw_dataframes,
     datasets,
@@ -144,25 +186,28 @@ def run_anonymization_stage(
 
         filename = dataset["filename"]
         target_path = os.path.join(output_dir, filename)
+        raw_key = dataset["raw_key"]
+        count_col = count_columns[raw_key]
         if not force_reanonymize and os.path.exists(target_path):
-            logger.info(f"Dataset già anonimizzato: {filename} ===")
-            anonymized_dataframes[filename] = pd.read_csv(
+            cached_df = pd.read_csv(
                 target_path,
                 engine="python",
                 keep_default_na=False,
             )
+            if not _passes_k_threshold(cached_df, filename, count_col, k):
+                continue
+            logger.info(f"Dataset già anonimizzato e verificato: {filename} ===")
+            anonymized_dataframes[filename] = cached_df
             anonyized_files[filename] = target_path
             continue
 
 
         logger.info(f"Anonimizzazione dataset: {filename} ===")
-        raw_key = dataset["raw_key"]
         #controllo se esiste la chiave
         if raw_key not in raw_dataframes:
             logger.warning(f"[!] Chiave raw non trovata: {raw_key}")
             continue
         raw_df = raw_dataframes[raw_key]
-        count_col = count_columns[raw_key]
         if count_col not in raw_df.columns:
             raise ValueError(
                 f"La colonna di conteggio '{count_col}' richiesta per {filename} "
@@ -195,25 +240,15 @@ def run_anonymization_stage(
             )
 
         except ValueError as error:
-            logger.warning(
+            logger.error(
                 "Anonimizzazione k=%d non completata per %s: %s. "
-                "Viene usato il dataset senza ricodifica k-anonima.",
+                "File anonimizzato non creato.",
                 k,
                 filename,
                 error,
             )
-            anonymized_df = raw_df.copy()
+            continue
 
-        remaining_rare_groups = anonymized_df[count_col].lt(k)
-        if remaining_rare_groups.any():
-            logger.warning(
-                "Anonimizzazione parziale per %s: %d gruppi restano "
-                "sotto k=%d (minimo=%s). Mantengo i raggruppamenti eseguiti.",
-                filename,
-                int(remaining_rare_groups.sum()),
-                k,
-                anonymized_df.loc[remaining_rare_groups, count_col].min(),
-            )
         # raggruppo le righe con tutte le colonne uguali tranne i conteggi "num_"
         anonymized_df = anonymized_df.groupby(
             [col for col in anonymized_df.columns if not col.startswith("num_")],
@@ -221,6 +256,8 @@ def run_anonymization_stage(
             dropna=False,
         )[count_col].sum()
 
+        if not _passes_k_threshold(anonymized_df, filename, count_col, k):
+            continue
 
         target_path = os.path.join(output_dir, filename)
         anonymized_df.to_csv(target_path, index=False, encoding="utf-8")

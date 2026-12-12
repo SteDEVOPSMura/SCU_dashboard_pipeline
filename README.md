@@ -1,32 +1,55 @@
 # SCU Dashboard Pipeline
 
 Pipeline ETL per la preparazione e la pubblicazione di dati aperti sul
-Servizio Civile Universale (SCU). Il progetto legge estrazioni da database o
-file CSV locali, normalizza e aggrega i dati, applica una generalizzazione ai
-gruppi a bassa numerosità e produce CSV e, quando sono disponibili metadati
-CSVW validi, rappresentazioni RDF in Turtle.
+Servizio Civile Universale (SCU). Legge estrazioni da SQL Server o CSV locali,
+normalizza e aggrega i dati, applica la generalizzazione configurata, esegue
+controlli di qualità e produce CSV, vocabolari JSON-LD e, con metadati CSVW
+validi, rappresentazioni RDF in Turtle. Al termine tenta di trasferire via FTP
+i file presenti nella cartella di pubblicazione.
 
 ## Flusso di elaborazione
 
-L'orchestratore è `src/main_pipeline.py` e gestisce questi passaggi:
+L'orchestratore è `src/main_pipeline.py`. La sequenza corrente è:
 
-1. **Estrazione**: esegue le query locali su SQL Server e salva i risultati
-   grezzi in `src/data/raw/`. Se il CSV grezzo atteso esiste già, lo riutilizza.
-2. **Pulizia e normalizzazione**: uniforma dimensioni come genere, cittadinanza,
-   titoli di studio, anni, paesi, regioni e bandi; aggrega le misure sulle
-   dimensioni risultanti.
-3. **Generalizzazione**: per i dataset configurati, accorpa gruppi con conteggi
-   inferiori alla soglia `k=5` e usa `SUPPRESSED` per i valori generalizzati.
-   Questo passaggio non costituisce da solo una certificazione di anonimato:
-   verificare sempre gli output e i log prima della pubblicazione.
+1. **Estrazione**: esegue le query SQL locali e salva i risultati in
+   `src/data/raw/`. Se trova già un file `<dataset>_raw.csv`, lo riutilizza,
+   salvo che `FORCE_REEXTRACT` sia impostata a `true`.
+2. **Pulizia e normalizzazione**: uniforma dimensioni come genere,
+   cittadinanza, titoli di studio, anni, paesi, regioni e bandi; aggrega le
+   misure sulle dimensioni risultanti.
+3. **Generalizzazione**: per i dataset configurati, accorpa gruppi con
+   conteggio inferiore a `k=5` e usa `SUPPRESSED` per i valori generalizzati.
+   Dopo l'aggregazione finale, il file viene scritto solo se tutti i conteggi
+   sono interi, finiti e almeno pari a 5. Se l'anonimizzazione fallisce o anche
+   un solo conteggio non supera il controllo, il dataset è escluso dai risultati
+   dello stage e il file non viene creato né riutilizzato.
 4. **Controlli di qualità**: controlla completezza, domini ammessi, misure
-   numeriche, duplicati e coerenza di alcuni totali tra dataset.
-5. **Pubblicazione**: scrive i CSV, genera il vocabolario controllato
-   `vocabolari-scu.jsonld` e prova a generare i file RDF/Turtle associati.
-   Per questi ultimi è necessario un file di metadati CSVW valido per ciascun
-   CSV; in assenza di metadati validi la conversione RDF viene saltata. Infine
-   registra una simulazione dell'invio FTP dei file in `src/data/publish/`,
-   senza collegarsi al server.
+   numeriche, duplicati, coerenza di alcuni totali e il conteggio minimo dei
+   quattro dataset soggetti al controllo k: `Candidature.csv`,
+   `Candidature_tipo.csv`, `Volontari.csv` e `Volontari_tipo.csv`.
+   Il controllo k legge rispettivamente `num_domande_presentate` oppure
+   `num_volontari`; la soglia è `k≥5`, quindi un conteggio pari a 5 è ammesso.
+5. **Pubblicazione**: scrive i CSV in `src/data/publish/`, genera
+   `vocabolari-scu.jsonld` e tenta la conversione in Turtle. La conversione
+   richiede metadati CSVW validi per i CSV; i metadati non validi fanno saltare
+   la conversione del relativo dataset.
+6. **Trasferimento FTP**: apre una connessione FTP e invia tutti i file
+   regolari presenti direttamente in `src/data/publish/`, senza filtrare per
+   estensione.
+
+**Comportamento dei controlli:** il controllo k nello stage di anonimizzazione
+impedisce il salvataggio e il riutilizzo del dataset non conforme. Un file
+non conforme già presente nella cartella `anonymized` non viene però eliminato
+dal disco; non viene restituito agli stage successivi. Gli altri problemi
+rilevati dal controllo qualità vengono registrati nel log e, in generale, non
+bloccano la pubblicazione. Se manca uno dei due dataset Candidature necessari
+al confronto dei totali, quel confronto interrompe la pipeline. La
+generalizzazione non costituisce da sola una certificazione di anonimato:
+verificare i risultati prima della diffusione.
+
+L'upload usa FTP standard, che non cifra credenziali né contenuti. Per dati
+riservati, non usare FTP non cifrato: predisporre un trasporto sicuro prima di
+abilitare l'invio.
 
 I dataset elaborati sono `Candidature`, `Candidature_tipo`, `Volontari`,
 `Volontari_tipo`, `Enti`, `Programmi`, `Progetti` e `Posizioni`.
@@ -86,19 +109,26 @@ DB_PORT=<porta>
 DB_NAME=<database>
 DB_USER=<utente>
 DB_PASSWORD=<password>
+FORCE_REEXTRACT=false
 FTP_SERVER=<server>
+FTP_IS_ANONYMOUS=true
 FTP_USER=<utente>
 FTP_PASSWORD=<password>
 ```
 
 `DB_DRIVER`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD` sono
-necessari per l'estrazione SQL. Non inserire credenziali reali nei file
-versionati o nei log.
+necessari per l'estrazione SQL. `FORCE_REEXTRACT` controlla se forzare
+l'estrazione: impostarla a `true` per rieseguire le query oppure a `false` per
+riutilizzare i CSV grezzi esistenti.
 
-La simulazione FTP richiede anche `FTP_SERVER`, `FTP_USER` e `FTP_PASSWORD`.
-Controlla che i valori siano configurati e registra i nomi dei file che
-verrebbero inviati. Non apre connessioni, non trasferisce file e non scrive la
-password nei log.
+Per l'upload, configurare `FTP_SERVER` e `FTP_IS_ANONYMOUS`. Il codice corrente
+interpreta un valore non vuoto di `FTP_IS_ANONYMOUS` come accesso anonimo; per
+questa modalità, impostarlo a `true`. `FTP_USER` e `FTP_PASSWORD` sono previsti
+per l'accesso autenticato, ma quel ramo attualmente può terminare con errore:
+non considerarlo operativo finché non viene corretto. La password non viene
+scritta nei log. Poiché l'upload prende tutti i file presenti in `publish`,
+controllare la cartella prima dell'invio e non lasciarvi backup o file non
+destinati al server. Non inserire credenziali reali nei file versionati.
 
 ### Query e file di riferimento
 
@@ -125,16 +155,23 @@ python -m pip install pandas numpy SQLAlchemy python-dotenv pyodbc rdflib csvw
 python src/main_pipeline.py
 ```
 
-Per forzare una nuova esecuzione delle query anche quando i CSV grezzi sono già
-presenti:
+Esempio PowerShell per forzare una nuova esecuzione delle query:
 
 ```powershell
-python src/main_pipeline.py --force-extract
+$env:FORCE_REEXTRACT = "true"
+python src/main_pipeline.py
 ```
 
-Senza `--force-extract`, per ogni dataset viene riutilizzato il file locale
+Per non forzare l'estrazione:
+
+```powershell
+$env:FORCE_REEXTRACT = "false"
+python src/main_pipeline.py
+```
+
+Con `FORCE_REEXTRACT` falso o non impostato, la pipeline riutilizza
 `src/data/raw/<nome>_raw.csv` se già presente. I file `*.example.csv` descritti
-sotto non hanno quel nome e non vengono usati automaticamente dalla pipeline.
+sotto non hanno quel nome e non vengono usati automaticamente.
 
 ## Dati di esempio e pubblicazione
 
