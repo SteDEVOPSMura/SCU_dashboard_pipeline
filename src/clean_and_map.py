@@ -472,17 +472,26 @@ def run_cleaning_stage(
         source_df = raw_dataframes[raw_key]
         target_path = os.path.join(output_dir, filename)
 
-        cleaned = clean_and_normalize_dataset(
-            source_df,
-            gender_col="sesso" if "sesso" in source_df.columns else None,
-            region_col=_first_present(source_df, ("Regione", "regione_sede")),
-            region_unmapped_value=(
-                "Non Disponibile"
-                if raw_key in {"candidature", "volontari", "posizioni", "progetti"}
-                else "00"
-            ),
-            bando_renames=bando_renames,
-        )
+        try:
+            cleaned = clean_and_normalize_dataset(
+                source_df,
+                gender_col="sesso" if "sesso" in source_df.columns else None,
+                region_col=_first_present(source_df, ("Regione", "regione_sede")),
+                region_unmapped_value=(
+                    "Non Disponibile"
+                    if raw_key in {"candidature", "volontari", "posizioni", "progetti"}
+                    else "00"
+                ),
+                bando_renames=bando_renames,
+            )
+        except ValueError:
+            logger.exception(
+                "Pulizia di %s non riuscita; dataset escluso. "
+                "Proseguo con il dataset successivo.",
+                filename,
+            )
+            continue
+
         cleaned.to_csv(target_path, index=False, encoding="utf-8")
         processed_files[filename] = target_path
         cleaned_dataframes[raw_key] = cleaned

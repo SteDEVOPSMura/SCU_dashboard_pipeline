@@ -326,6 +326,13 @@ VOCABULARIES = (
                column="tipologia_gmo",
                markers={"SUPPRESSED": SUPPRESSED_DEF}
                ),
+
+    Vocabulary("stato-volontario-scu",
+               "Stato dell'operatore volontario",
+               "stato-volontario",
+               column="stato_volontario",
+               markers={"SUPPRESSED": SUPPRESSED_DEF}
+               ),
 )
 
 

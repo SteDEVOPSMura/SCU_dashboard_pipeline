@@ -100,7 +100,7 @@ dipendenze.
 
 ### Database
 
-Creare `src/config/db_config.env` localmente, senza inserirlo nel repository:
+Creare `src/config/pipeline_config.env` localmente, senza inserirlo nel repository:
 
 ```dotenv
 DB_DRIVER=ODBC Driver 18 for SQL Server
@@ -175,14 +175,9 @@ sotto non hanno quel nome e non vengono usati automaticamente.
 
 ## Dati di esempio e pubblicazione
 
-I file `src/data/raw/*.example.csv` sono campioni ridotti e alterati, destinati
-solo a illustrare la struttura dei dati. I valori numerici non negativi
-riconosciuti come tali sono stati sostituiti per fascia
-(`0–10` → `5`, `>10–100` → `50`, `>100` → `200`);
-altri contenuti, come i valori testuali, non sono stati trasformati da questa
-regola. Questi file non sono dati statistici attendibili e la modifica dei
-numeri non equivale ad anonimizzazione: non usarli come input di produzione o
-per valutazioni di qualità e riservatezza.
+
+Lo script in modalità esempio cerca in `src/data/raw/` i corrispondenti
+`*_raw.example.csv`. Questi file servono solo per provare la struttura e il flusso del codice.
 
 Il `.gitignore` esclude le credenziali, le query SQL locali, i CSV grezzi
 ordinari e i principali output generati (CSV e Turtle). Prima di aggiungere

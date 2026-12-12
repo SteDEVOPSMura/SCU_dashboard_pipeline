@@ -16,6 +16,7 @@ import csv
 import json
 import logging
 import os
+import time
 import csvw
 from urllib.parse import quote
 
@@ -23,6 +24,15 @@ from rdflib import RDF, SKOS, XSD, Graph, Literal, URIRef
 
 logger = logging.getLogger("MainPipeline")
     
+
+def _log_phase_duration(phase, started_at, csv_file_path):
+    logger.info(
+        "Tempo fase RDF - %s: %.3f secondi | %s",
+        phase,
+        time.perf_counter() - started_at,
+        csv_file_path,
+    )
+
 
 # Prefissi predefiniti nel contesto CSVW: gli unici ammessi senza IRI completo.
 PREDEFINED_PREFIXES = {
@@ -153,14 +163,46 @@ def generate_rdf_for_published_datasets(published_csvs, vocabularies_path, DATA_
         csv_file_path = csv_file.replace(DATA_PUBLISH_DIR, "").lstrip(os.sep)
 
         logger.info(f"Generazione RDF per {csv_file_path}...")
-        validation_result = check_csvw(metadata_file)
+        dataset_started_at = time.perf_counter()
+
+        phase_started_at = time.perf_counter()
+        try:
+            validation_result = check_csvw(metadata_file)
+        finally:
+            _log_phase_duration("validazione CSVW", phase_started_at, csv_file_path)
         if validation_result != "File di metadati CSVW valido.":
             logger.error(validation_result)
+            logger.info(
+                "Tempo totale RDF dataset: %.3f secondi | %s",
+                time.perf_counter() - dataset_started_at,
+                csv_file_path,
+            )
             continue
 
-        graph, row_count = convert(csv_file, metadata_file)
-        used, missing = check_links(graph, vocabularies_path)
-        graph.serialize(output_file, format="turtle")
+        phase_started_at = time.perf_counter()
+        try:
+            graph, row_count = convert(csv_file, metadata_file)
+        finally:
+            _log_phase_duration(
+                "conversione CSV in grafo RDF", phase_started_at, csv_file_path
+            )
+
+        phase_started_at = time.perf_counter()
+        try:
+            used, missing = check_links(graph, vocabularies_path)
+        finally:
+            _log_phase_duration(
+                "controllo collegamenti vocabolario", phase_started_at, csv_file_path
+            )
+
+        phase_started_at = time.perf_counter()
+        try:
+            graph.serialize(output_file, format="turtle")
+        finally:
+            _log_phase_duration(
+                "serializzazione Turtle", phase_started_at, csv_file_path
+            )
+
         logger.info(f"Righe lette: {row_count}  |  triple scritte: {len(graph)}  ->  {csv_file_path}")
         logger.info(f"Concetti del vocabolario usati: {used}")
         if missing:
@@ -169,4 +211,8 @@ def generate_rdf_for_published_datasets(published_csvs, vocabularies_path, DATA_
                 logger.warning(f"  - {iri}")
            
         logger.info("Tutti i collegamenti ai vocabolari sono validi.")
-           
+        logger.info(
+            "Tempo totale RDF dataset: %.3f secondi | %s",
+            time.perf_counter() - dataset_started_at,
+            csv_file_path,
+        )

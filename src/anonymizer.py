@@ -158,7 +158,7 @@ def run_anonymization_stage(
     output_dir,
     count_columns,
     k=5,
-    force_reanonymize=False
+    force_reanonymize=True
 ):
     """Anonimizza i dataset configurati prima della pulizia ontologica."""
     anonymized_dataframes = {}

@@ -5386,111 +5386,12 @@
       }
     },
     {
-      "@id": "scu-voc:anno-nascita-1991",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:anno-nascita-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": "1991"
-      }
-    },
-    {
-      "@id": "scu-voc:anno-nascita-1992",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:anno-nascita-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": "1992"
-      }
-    },
-    {
       "@id": "scu-voc:anno-nascita-1993",
       "@type": "skos:Concept",
       "skos:inScheme": "scu-voc:anno-nascita-scu",
       "skos:prefLabel": {
         "@language": "it",
         "@value": "1993"
-      }
-    },
-    {
-      "@id": "scu-voc:anno-nascita-1994",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:anno-nascita-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": "1994"
-      }
-    },
-    {
-      "@id": "scu-voc:anno-nascita-1995",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:anno-nascita-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": "1995"
-      }
-    },
-    {
-      "@id": "scu-voc:anno-nascita-1996",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:anno-nascita-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": "1996"
-      }
-    },
-    {
-      "@id": "scu-voc:anno-nascita-1997",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:anno-nascita-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": "1997"
-      }
-    },
-    {
-      "@id": "scu-voc:anno-nascita-1998",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:anno-nascita-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": "1998"
-      }
-    },
-    {
-      "@id": "scu-voc:anno-nascita-1999",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:anno-nascita-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": "1999"
-      }
-    },
-    {
-      "@id": "scu-voc:anno-nascita-2000",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:anno-nascita-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": "2000"
-      }
-    },
-    {
-      "@id": "scu-voc:anno-nascita-2001",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:anno-nascita-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": "2001"
-      }
-    },
-    {
-      "@id": "scu-voc:anno-nascita-2002",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:anno-nascita-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": "2002"
       }
     },
     {
@@ -5503,48 +5404,12 @@
       }
     },
     {
-      "@id": "scu-voc:anno-nascita-2004",
+      "@id": "scu-voc:anno-nascita-2013",
       "@type": "skos:Concept",
       "skos:inScheme": "scu-voc:anno-nascita-scu",
       "skos:prefLabel": {
         "@language": "it",
-        "@value": "2004"
-      }
-    },
-    {
-      "@id": "scu-voc:anno-nascita-2005",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:anno-nascita-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": "2005"
-      }
-    },
-    {
-      "@id": "scu-voc:anno-nascita-2006",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:anno-nascita-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": "2006"
-      }
-    },
-    {
-      "@id": "scu-voc:anno-nascita-2007",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:anno-nascita-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": "2007"
-      }
-    },
-    {
-      "@id": "scu-voc:anno-nascita-2008",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:anno-nascita-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": "2008"
+        "@value": "2013"
       }
     },
     {
@@ -5626,6 +5491,54 @@
       "@id": "scu-voc:tipologia-gmo-suppressed",
       "@type": "skos:Concept",
       "skos:inScheme": "scu-voc:tipologia-gmo-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "SUPPRESSED"
+      },
+      "skos:definition": {
+        "@language": "it",
+        "@value": "Valore soppresso per tutela della riservatezza (k-anonimato)"
+      }
+    },
+    {
+      "@id": "scu-voc:stato-volontario-scu",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Stato dell'operatore volontario"
+      }
+    },
+    {
+      "@id": "scu-voc:stato-volontario-chiuso-durante-servizio",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:stato-volontario-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Chiuso Durante Servizio"
+      }
+    },
+    {
+      "@id": "scu-voc:stato-volontario-in-servizio",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:stato-volontario-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "In Servizio"
+      }
+    },
+    {
+      "@id": "scu-voc:stato-volontario-servizio-terminato",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:stato-volontario-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "Servizio Terminato"
+      }
+    },
+    {
+      "@id": "scu-voc:stato-volontario-suppressed",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:stato-volontario-scu",
       "skos:prefLabel": {
         "@language": "it",
         "@value": "SUPPRESSED"

@@ -259,7 +259,8 @@
         "titles": "Stato volontario",
         "required": true,
         "datatype": "string",
-        "propertyUrl": "https://w3id.org/italia/scu/onto/dimStatoVolontario"
+        "propertyUrl": "https://w3id.org/italia/scu/onto/dimStatoVolontario",
+        "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#stato-volontario-{stato_volontario}"
       },
       {
         "name": "num_volontari",

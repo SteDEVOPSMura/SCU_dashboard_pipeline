@@ -216,7 +216,7 @@ def _validate_dataset(filename, filepath):
         "min_k": min_k,
     }
 
-def run_quality_assurance_stage(processed_files):
+def run_quality_assurance_stage(processed_files, *, check_cross_dataset_totals=True):
     """Validate publication-ready CSV files and block non-conforming datasets."""
     logger.info("=== FASE 4: Controlli di qualità sui dataset da pubblicare ===")
     failures = []
@@ -251,26 +251,32 @@ def run_quality_assurance_stage(processed_files):
                 result["m_cons"],
             )
 
-    macro_filename = "Candidature.csv"
-    profiled_filename = "Candidature_tipo.csv"
-    macro_path = processed_files.get(macro_filename)
-    profiled_path = processed_files.get(profiled_filename)
-    if macro_path or profiled_path:
-        if not macro_path or not profiled_path:
-            missing = profiled_filename if not profiled_path else macro_filename
-            raise ValueError(
-                f"Cannot verify total invariance: missing {missing}"
-            )
-        macro_total, profiled_total = check_totals_match(
-            macro_path,
-            "num_domande_presentate",
-            profiled_path,
-            "num_domande_presentate",
-        )
+    if not check_cross_dataset_totals:
         logger.info(
-            "Invarianza %s / %s: M_CONS=1.00 (totali: %d / %d)",
-            macro_filename,
-            profiled_filename,
-            macro_total,
-            profiled_total,
+            "Confronto dei totali Candidature saltato: input di esempio "
+            "campionati e perturbati."
         )
+    else:
+        macro_filename = "Candidature.csv"
+        profiled_filename = "Candidature_tipo.csv"
+        macro_path = processed_files.get(macro_filename)
+        profiled_path = processed_files.get(profiled_filename)
+        if macro_path or profiled_path:
+            if not macro_path or not profiled_path:
+                missing = profiled_filename if not profiled_path else macro_filename
+                raise ValueError(
+                    f"Cannot verify total invariance: missing {missing}"
+                )
+            macro_total, profiled_total = check_totals_match(
+                macro_path,
+                "num_domande_presentate",
+                profiled_path,
+                "num_domande_presentate",
+            )
+            logger.info(
+                "Invarianza %s / %s: M_CONS=1.00 (totali: %d / %d)",
+                macro_filename,
+                profiled_filename,
+                macro_total,
+                profiled_total,
+            )

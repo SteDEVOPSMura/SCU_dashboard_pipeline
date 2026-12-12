@@ -9,7 +9,7 @@ from sqlalchemy.engine import URL
 from dotenv import load_dotenv
 
 # Caricamento delle credenziali dal file separato
-CONFIG_PATH = Path(__file__).resolve().parent / "config" / "db_config.env"
+CONFIG_PATH = Path(__file__).resolve().parent / "config" / "pipeline_config.env"
 load_dotenv(CONFIG_PATH)
 
 def get_db_engine():

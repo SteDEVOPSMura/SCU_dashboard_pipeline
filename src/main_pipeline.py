@@ -18,6 +18,36 @@ import argparse
 import importlib
 import ftplib
 from datetime import datetime
+
+PIPELINE_LOG_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "pipeline_execution.log",
+)
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    handlers=[
+        logging.StreamHandler(sys.stdout),
+        logging.FileHandler(PIPELINE_LOG_PATH, mode="w", encoding="utf-8"),
+    ],
+    force=True,
+)
+logger = logging.getLogger("MainPipeline")
+
+
+def _log_uncaught_exception(exception_type, exception, traceback):
+    if issubclass(exception_type, KeyboardInterrupt):
+        sys.__excepthook__(exception_type, exception, traceback)
+        return
+    logger.critical(
+        "Errore non gestito fuori dal flusso principale.",
+        exc_info=(exception_type, exception, traceback),
+    )
+
+
+sys.excepthook = _log_uncaught_exception
+
 import rdf_generator
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
@@ -28,18 +58,6 @@ import clean_and_map
 import anonymizer
 from quality_checker import run_quality_assurance_stage
 from vocabulary_generator import generate_controlled_vocabularies
-
-# Configurazione del Logging di sistema
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s [%(levelname)s] %(name)s: %(message)s',
-    handlers=[
-        logging.StreamHandler(sys.stdout),
-        logging.FileHandler("pipeline_execution.log", encoding="utf-8")
-    ]
-)
-logger = logging.getLogger("MainPipeline")
-
 
 # =============================================================================
 # STRUTTURA DELLE DIRECTORY DI PROGETTO
@@ -63,7 +81,7 @@ for directory in [CONFIG_DIR, QUERIES_DIR, DATA_RAW_DIR, DATA_PROCESSED_DIR, DAT
 # =============================================================================
 try:
     from dotenv import load_dotenv
-    load_dotenv(os.path.join(CONFIG_DIR, "db_config.env"))
+    load_dotenv(os.path.join(CONFIG_DIR, "pipeline_config.env"))
 except ImportError:
     logger.warning("Modulo 'python-dotenv' non trovato. Le variabili d'ambiente verranno lette dal sistema.")
 
@@ -177,13 +195,22 @@ def run_extraction_stage(force_reextract=False):
     raw_files = {}
     for key, qfile in queries_map.items():
         raw_output_path = os.path.join(DATA_RAW_DIR, f"{key}_raw.csv")
+        example_output_path = os.path.join(DATA_RAW_DIR, f"{key}_raw.example.csv")
         raw_files[key] = raw_output_path
-        
-        if os.path.exists(raw_output_path) and not force_reextract:
+
+        if not force_reextract and os.path.exists(example_output_path):
+            if os.path.exists(qfile):
+                logger.info(f"[+] Esecuzione sql (example): {os.path.relpath(qfile)}")
+            else:
+                logger.info(f"[-] Esecuzione sql (example): File grezzo esistente trovato: {example_output_path}")
+
+            raw_files[key] = example_output_path
+            
+        elif os.path.exists(raw_output_path) and not force_reextract:
             logger.info(f"[-] File grezzo esistente trovato: {raw_output_path}. Estrazione SQL ignorata (usa --force per rieseguire).")
         else:
             if os.path.exists(qfile):
-                logger.info(f"[+] Esecuzione query SQL da {qfile} -> {raw_output_path}")
+                logger.info(f"[+] Esecuzione query SQL da {os.path.relpath(qfile)} -> {raw_output_path}")
                 # Qui si invocherebbe db_extractor.extract_query_to_landing_zone(qfile, raw_output_path)
                 db_extractor = importlib.import_module("db_extractor")
                 db_extractor.extract_query_to_landing_zone(qfile, raw_output_path)
@@ -213,7 +240,7 @@ def load_and_prepare_raw_datasets(raw_files):
         raw_dataframes[raw_key] = raw_df
     return raw_dataframes   
 
-def run_anonymization_stage(raw_dataframes, force_reanonymize=False):
+def run_anonymization_stage(raw_dataframes, force_reanonymize=True):
     """Esegue lo stage di k-anonimizzazione sui dati raw preparati."""
     logger.info("=== FASE 3: Anonimizzazione vincolata (k >= 5) ===")
     return anonymizer.run_anonymization_stage(
@@ -346,30 +373,37 @@ def ftp_upload():
 # =============================================================================
 
 def main():
-    
-    #delete old log file if exists
-    if os.path.exists("pipeline_execution.log"):
-        #se è lockato, non posso cancellarlo, quindi cancello tutto il contenuto
-        try:
-            os.remove("pipeline_execution.log")
-        except PermissionError:
-            with open("pipeline_execution.log", "w") as f:
-                f.write("")
-    
     logger.info("===============================================================================")
     logger.info(f"AVVIO PIPELINE DATAOPS - Timestamp: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     logger.info("===============================================================================")
-    
-    check_environment()
 
-    force_extract = os.getenv("FORCE_REEXTRACT", "").strip().lower() in ("1", "true", "True", "yes", "on")
-    raw_files = run_extraction_stage(force_reextract=force_extract)
-    raw_dataframes = load_and_prepare_raw_datasets(raw_files)
-    cleaned_data, processed_files = run_cleaning_stage(raw_dataframes)
-    anonym_dataframe, processed_files = run_anonymization_stage(cleaned_data)
-    run_quality_assurance_stage(processed_files)
-    run_deployment_stage(processed_files)
+    try:
+        check_environment()
+
+        force_extract = os.getenv("FORCE_REEXTRACT", "").strip().lower() in (
+            "1",
+            "true",
+            "yes",
+            "on",
+        )
+        raw_files = run_extraction_stage(force_reextract=force_extract)
+        using_example_data = any(
+            path.lower().endswith(".example.csv") for path in raw_files.values()
+        )
+        raw_dataframes = load_and_prepare_raw_datasets(raw_files)
+        cleaned_data, processed_files = run_cleaning_stage(raw_dataframes)
+        anonym_dataframe, processed_files = run_anonymization_stage(cleaned_data)
+        run_quality_assurance_stage(
+            processed_files,
+            check_cross_dataset_totals=not using_example_data,
+        )
+        run_deployment_stage(processed_files)
+    except Exception:
+        logger.exception("Pipeline interrotta a causa di un errore.")
+        return 1
+
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

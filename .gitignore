@@ -20,6 +20,9 @@ src/data/publish/vocabolari.*
 src/data/anonymized/
 backup_metadata/
 
+# codici di test o esempio
+src/create_example_datasets.py
+
 # Log e file generati
 pipeline_execution.log
 __pycache__/

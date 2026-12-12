@@ -138,7 +138,7 @@
           "@type": "qb:MeasureProperty",
           "rdfs:label": "Numero posti previsti dal bando",
           "rdfs:range": {
-            "@id": "xsd:nonNegativeInteger"
+            "@id": "xsd:positiveInteger"
           }
         }
       },
@@ -209,7 +209,7 @@
         "valueUrl": "https://www.politichegiovanili.gov.it/dati-aperti/vocabolari-scu.jsonld#settore-intervento-{settore_intervento}"
       },
       {
-        "name": "num_posti_bando",
+        "name": "num_posti",
         "titles": "Numero posti previsti dal bando",
         "required": true,
         "datatype": "positiveInteger",
@@ -219,7 +219,7 @@
         "name": "num_posti_gmo",
         "titles": "Numero posti riservati a GMO",
         "required": true,
-        "datatype": "integer",
+        "datatype": "nonNegativeInteger",
         "propertyUrl": "https://w3id.org/italia/scu/onto/numPostiGMO"
       },
       {
