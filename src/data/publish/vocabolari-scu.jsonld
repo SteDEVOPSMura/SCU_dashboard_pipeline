@@ -1531,19 +1531,6 @@
       }
     },
     {
-      "@id": "scu-voc:nazione-sede-",
-      "@type": "skos:Concept",
-      "skos:inScheme": "scu-voc:nazione-sede-scu",
-      "skos:prefLabel": {
-        "@language": "it",
-        "@value": ""
-      },
-      "skos:notation": "",
-      "skos:exactMatch": {
-        "@id": "http://publications.europa.eu/resource/authority/country/"
-      }
-    },
-    {
       "@id": "scu-voc:nazione-sede-ABW",
       "@type": "skos:Concept",
       "skos:inScheme": "scu-voc:nazione-sede-scu",
@@ -5386,12 +5373,111 @@
       }
     },
     {
+      "@id": "scu-voc:anno-nascita-1991",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1991"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1992",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1992"
+      }
+    },
+    {
       "@id": "scu-voc:anno-nascita-1993",
       "@type": "skos:Concept",
       "skos:inScheme": "scu-voc:anno-nascita-scu",
       "skos:prefLabel": {
         "@language": "it",
         "@value": "1993"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1994",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1994"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1995",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1995"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1996",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1996"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1997",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1997"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1998",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1998"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-1999",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "1999"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2000",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2000"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2001",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2001"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2002",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2002"
       }
     },
     {
@@ -5404,12 +5490,48 @@
       }
     },
     {
-      "@id": "scu-voc:anno-nascita-2013",
+      "@id": "scu-voc:anno-nascita-2004",
       "@type": "skos:Concept",
       "skos:inScheme": "scu-voc:anno-nascita-scu",
       "skos:prefLabel": {
         "@language": "it",
-        "@value": "2013"
+        "@value": "2004"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2005",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2005"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2006",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2006"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2007",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2007"
+      }
+    },
+    {
+      "@id": "scu-voc:anno-nascita-2008",
+      "@type": "skos:Concept",
+      "skos:inScheme": "scu-voc:anno-nascita-scu",
+      "skos:prefLabel": {
+        "@language": "it",
+        "@value": "2008"
       }
     },
     {

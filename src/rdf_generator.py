@@ -25,11 +25,12 @@ from rdflib import RDF, SKOS, XSD, Graph, Literal, URIRef
 logger = logging.getLogger("MainPipeline")
     
 
-def _log_phase_duration(phase, started_at, csv_file_path):
+def _log_phase_duration(phase, started_at, csv_file_path, row_count):
     logger.info(
-        "Tempo fase RDF - %s: %.3f secondi | %s",
+        "Tempo fase RDF - %s: %.3f secondi | righe=%s | %s",
         phase,
         time.perf_counter() - started_at,
+        row_count,
         csv_file_path,
     )
 
@@ -155,26 +156,76 @@ def check_csvw(metadata_path):
     except (OSError, ValueError) as e:
         return f"Errore di validazione CSVW: {e}"
 
+
+def _count_csv_rows(csv_path):
+    with open(csv_path, encoding="utf-8-sig", newline="") as csv_file:
+        reader = csv.reader(csv_file)
+        next(reader, None)
+        return sum(1 for row in reader if row)
+
+
 def generate_rdf_for_published_datasets(published_csvs, vocabularies_path, DATA_PUBLISH_DIR):
+    valid_csvs = []
+    total_rows = 0
     for csv_file in published_csvs:
         metadata_file = csv_file.replace(".csv", ".csv-metadata.jsonld")
         output_file = csv_file.replace(".csv", ".ttl")
 
         csv_file_path = csv_file.replace(DATA_PUBLISH_DIR, "").lstrip(os.sep)
-
-        logger.info(f"Generazione RDF per {csv_file_path}...")
         dataset_started_at = time.perf_counter()
+
+        phase_started_at = time.perf_counter()
+        try:
+            row_count = _count_csv_rows(csv_file)
+        except (OSError, csv.Error, UnicodeError) as error:
+            _log_phase_duration(
+                "conteggio righe",
+                phase_started_at,
+                csv_file_path,
+                "ND",
+            )
+            logger.error(
+                "Dataset scartato dalla pubblicazione: impossibile contare le "
+                "righe (righe=ND) in %s: %s",
+                csv_file_path,
+                error,
+            )
+            continue
+        total_rows += row_count
+        _log_phase_duration(
+            "conteggio righe",
+            phase_started_at,
+            csv_file_path,
+            row_count,
+        )
+        logger.info(
+            "Generazione RDF per %s | righe=%d",
+            csv_file_path,
+            row_count,
+        )
 
         phase_started_at = time.perf_counter()
         try:
             validation_result = check_csvw(metadata_file)
         finally:
-            _log_phase_duration("validazione CSVW", phase_started_at, csv_file_path)
+            _log_phase_duration(
+                "validazione CSVW",
+                phase_started_at,
+                csv_file_path,
+                row_count,
+            )
         if validation_result != "File di metadati CSVW valido.":
-            logger.error(validation_result)
+            logger.error(
+                "Dataset scartato dalla pubblicazione: CSVW non valido per "
+                "%s | righe=%d: %s",
+                csv_file_path,
+                row_count,
+                validation_result,
+            )
             logger.info(
-                "Tempo totale RDF dataset: %.3f secondi | %s",
+                "Tempo totale RDF dataset: %.3f secondi | righe=%d | %s",
                 time.perf_counter() - dataset_started_at,
+                row_count,
                 csv_file_path,
             )
             continue
@@ -184,7 +235,10 @@ def generate_rdf_for_published_datasets(published_csvs, vocabularies_path, DATA_
             graph, row_count = convert(csv_file, metadata_file)
         finally:
             _log_phase_duration(
-                "conversione CSV in grafo RDF", phase_started_at, csv_file_path
+                "conversione CSV in grafo RDF",
+                phase_started_at,
+                csv_file_path,
+                row_count,
             )
 
         phase_started_at = time.perf_counter()
@@ -192,27 +246,68 @@ def generate_rdf_for_published_datasets(published_csvs, vocabularies_path, DATA_
             used, missing = check_links(graph, vocabularies_path)
         finally:
             _log_phase_duration(
-                "controllo collegamenti vocabolario", phase_started_at, csv_file_path
+                "controllo collegamenti vocabolario",
+                phase_started_at,
+                csv_file_path,
+                row_count,
             )
+
+        logger.info(
+            "Concetti del vocabolario usati: %s | righe=%d",
+            used,
+            row_count,
+        )
+        if missing:
+            logger.error(
+                "Dataset scartato dalla pubblicazione: %d IRI del vocabolario "
+                "non risolti in %s | righe=%d",
+                len(missing),
+                csv_file_path,
+                row_count,
+            )
+            for iri in missing:
+                logger.error("IRI non risolto: %s | righe=%d", iri, row_count)
+            logger.info(
+                "Tempo totale RDF dataset: %.3f secondi | righe=%d | %s",
+                time.perf_counter() - dataset_started_at,
+                row_count,
+                csv_file_path,
+            )
+            continue
 
         phase_started_at = time.perf_counter()
         try:
             graph.serialize(output_file, format="turtle")
         finally:
             _log_phase_duration(
-                "serializzazione Turtle", phase_started_at, csv_file_path
+                "serializzazione Turtle",
+                phase_started_at,
+                csv_file_path,
+                row_count,
             )
 
-        logger.info(f"Righe lette: {row_count}  |  triple scritte: {len(graph)}  ->  {csv_file_path}")
-        logger.info(f"Concetti del vocabolario usati: {used}")
-        if missing:
-            logger.warning("ATTENZIONE: IRI senza concetto nel vocabolario:")
-            for iri in missing:
-                logger.warning(f"  - {iri}")
-           
-        logger.info("Tutti i collegamenti ai vocabolari sono validi.")
         logger.info(
-            "Tempo totale RDF dataset: %.3f secondi | %s",
-            time.perf_counter() - dataset_started_at,
+            "RDF completato: righe=%d | triple=%d -> %s",
+            row_count,
+            len(graph),
             csv_file_path,
         )
+        logger.info(
+            "Tutti i collegamenti ai vocabolari sono validi | righe=%d",
+            row_count,
+        )
+        logger.info(
+            "Tempo totale RDF dataset: %.3f secondi | righe=%d | %s",
+            time.perf_counter() - dataset_started_at,
+            row_count,
+            csv_file_path,
+        )
+        valid_csvs.append(csv_file)
+
+    logger.info(
+        "Dataset che superano CSVW e controllo IRI: %d/%d | righe=%d totali esaminate",
+        len(valid_csvs),
+        len(published_csvs),
+        total_rows,
+    )
+    return valid_csvs

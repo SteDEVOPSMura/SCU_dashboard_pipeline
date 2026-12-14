@@ -350,7 +350,7 @@ def _read_column_values(csv_paths, column_name):
                 if value is not None and value.strip():
                     values.add(value)
     if not found:
-        raise ValueError(f"Colonna '{column_name}' non trovata in nessun CSV.")
+        return None
     return values
 
 
@@ -364,6 +364,8 @@ def _slugify(value):
 def _labels_for(vocab, csv_paths):
     fixed = set(vocab.static_values) | set(vocab.markers)
     data_values = _read_column_values(csv_paths, vocab.column)
+    if data_values is None:
+        return None
     if vocab.closed:
         unexpected = data_values - fixed
         if unexpected:
@@ -421,6 +423,8 @@ def generate_controlled_vocabularies(csv_paths, output_path):
     map = []
     for vocab in VOCABULARIES:
         labels = _labels_for(vocab, csv_paths)
+        if labels is None:
+            continue
         graph.append({
             "@id": f"scu-voc:{vocab.scheme_id}",
             "@type": "skos:ConceptScheme",

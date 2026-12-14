@@ -2,7 +2,7 @@
   "@context": "http://www.w3.org/ns/csvw",
   "@id": "https://w3id.org/italia/scu/data/dataset-candidature-tipo",
   "@type": "Table",
-  "url": "Candidature_tipo.csv",
+  "url": "candidature_tipo.csv",
   "rdfs:seeAlso": {
     "@type": [
       "qb:DataSet",

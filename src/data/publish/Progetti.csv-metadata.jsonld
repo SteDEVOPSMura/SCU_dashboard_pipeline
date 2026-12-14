@@ -8,7 +8,7 @@
       "dcat:Dataset"
     ]
   },
-  "url": "Progetti.csv",
+  "url": "progetti.csv",
   "http://purl.org/dc/terms/title": "Progetti di Servizio Civile Universale per bando, ente, sede, ambito e settore",
   "http://purl.org/dc/terms/publisher": {
     "@id": "https://w3id.org/italia/data/public-organization/dpgscu"

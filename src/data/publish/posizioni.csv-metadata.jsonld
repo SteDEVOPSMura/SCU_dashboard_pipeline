@@ -8,7 +8,7 @@
       "dcat:Dataset"
     ]
   },
-  "url": "Posizioni.csv",
+  "url": "posizioni.csv",
   "http://purl.org/dc/terms/title": "Posizioni di Servizio Civile Universale previste e posti riservati GMO per bando, sede, ente e settore",
   "http://purl.org/dc/terms/publisher": {
     "@id": "https://w3id.org/italia/data/public-organization/dpgscu"

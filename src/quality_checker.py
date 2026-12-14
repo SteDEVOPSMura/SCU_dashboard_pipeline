@@ -24,10 +24,10 @@ CONTROLLED_VALUES = {
 }
 
 K_ANONYMITY_MEASURES = {
-    "Candidature.csv": "num_domande_presentate",
-    "Candidature_tipo.csv": "num_domande_presentate",
-    "Volontari.csv": "num_volontari",
-    "Volontari_tipo.csv": "num_volontari",
+    "candidature.csv": "num_domande_presentate",
+    "candidature_tipo.csv": "num_domande_presentate",
+    "volontari.csv": "num_volontari",
+    "volontari_tipo.csv": "num_volontari",
 }
 
 INTEGER_COLUMNS = {
@@ -217,21 +217,18 @@ def _validate_dataset(filename, filepath):
     }
 
 def run_quality_assurance_stage(processed_files, *, check_cross_dataset_totals=True):
-    """Validate publication-ready CSV files and block non-conforming datasets."""
+    """Validate datasets and return only those eligible for publication."""
     logger.info("=== FASE 4: Controlli di qualità sui dataset da pubblicare ===")
-    failures = []
-    partial_privacy = []
+    valid_files = {}
     
     for filename, filepath in processed_files.items():
         logger.info("[*] Controllo qualità su %s", filename)
         result = _validate_dataset(filename, filepath)
         for warning in result["warnings"]:
             message = f"{filename}: {warning}"
-            partial_privacy.append(message)
             logger.warning(message)
         if result["issues"]:
             message = f"{filename}: " + "; ".join(result["issues"])
-            failures.append(message)
             logger.error(
                 "Qualità non superata: righe=%d M_COMP=%.4f M_ACC=%.4f "
                 "M_CONS=%.4f",
@@ -240,8 +237,9 @@ def run_quality_assurance_stage(processed_files, *, check_cross_dataset_totals=T
                 result["m_acc"],
                 result["m_cons"],
             )
-            logger.error(message)
+            logger.error("Dataset scartato dalla pubblicazione: %s", message)
         else:
+            valid_files[filename] = filepath
             logger.info(
                 "[OK]: righe=%d M_COMP=%.4f M_ACC=%.4f M_CONS=%.4f",
                 
@@ -253,30 +251,63 @@ def run_quality_assurance_stage(processed_files, *, check_cross_dataset_totals=T
 
     if not check_cross_dataset_totals:
         logger.info(
-            "Confronto dei totali Candidature saltato: input di esempio "
+            "Confronto dei totali candidature saltato: input di esempio "
             "campionati e perturbati."
         )
     else:
-        macro_filename = "Candidature.csv"
-        profiled_filename = "Candidature_tipo.csv"
-        macro_path = processed_files.get(macro_filename)
-        profiled_path = processed_files.get(profiled_filename)
+        macro_filename = "candidature.csv"
+        profiled_filename = "candidature_tipo.csv"
+        input_keys = {
+            os.path.basename(filename).casefold(): filename
+            for filename in processed_files
+        }
+        macro_key = input_keys.get(macro_filename)
+        profiled_key = input_keys.get(profiled_filename)
+        macro_path = processed_files.get(macro_key) if macro_key else None
+        profiled_path = processed_files.get(profiled_key) if profiled_key else None
         if macro_path or profiled_path:
             if not macro_path or not profiled_path:
                 missing = profiled_filename if not profiled_path else macro_filename
-                raise ValueError(
-                    f"Cannot verify total invariance: missing {missing}"
+                logger.warning(
+                    "Confronto dei totali candidature saltato: manca %s; "
+                    "i dataset presenti restano soggetti ai controlli individuali.",
+                    missing,
                 )
-            macro_total, profiled_total = check_totals_match(
-                macro_path,
-                "num_domande_presentate",
-                profiled_path,
-                "num_domande_presentate",
-            )
-            logger.info(
-                "Invarianza %s / %s: M_CONS=1.00 (totali: %d / %d)",
-                macro_filename,
-                profiled_filename,
-                macro_total,
-                profiled_total,
-            )
+            elif macro_key not in valid_files or profiled_key not in valid_files:
+                logger.warning(
+                    "Confronto dei totali candidature saltato: almeno uno dei "
+                    "dataset è già stato scartato dai controlli individuali."
+                )
+            else:
+                try:
+                    macro_total, profiled_total = check_totals_match(
+                        macro_path,
+                        "num_domande_presentate",
+                        profiled_path,
+                        "num_domande_presentate",
+                    )
+                except ValueError as error:
+                    valid_files.pop(macro_key)
+                    valid_files.pop(profiled_key)
+                    logger.error(
+                        "Dataset %s e %s scartati: controllo di invarianza "
+                        "dei totali non superato: %s",
+                        macro_key,
+                        profiled_key,
+                        error,
+                    )
+                else:
+                    logger.info(
+                        "Invarianza %s / %s: M_CONS=1.00 (totali: %d / %d)",
+                        macro_key,
+                        profiled_key,
+                        macro_total,
+                        profiled_total,
+                    )
+
+    logger.info(
+        "Dataset che superano la QA: %d/%d",
+        len(valid_files),
+        len(processed_files),
+    )
+    return valid_files

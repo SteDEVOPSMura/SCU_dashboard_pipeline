@@ -18,7 +18,11 @@ def country_iri(a2):
 COUNTRY_A2_TO_A3 = country_iri("ISO 3166-1 α-2")
 COUNTRY_A2_TO_A3["XK"] = "XKX"
 COUNTRY_A2_TO_A3["_Z"] = "_Z"
-ISO_COUNTRY_CODES = set(COUNTRY_A2_TO_A3.values()) - {"_Z"}
+ISO_COUNTRY_CODES = {
+    code.strip()
+    for code in COUNTRY_A2_TO_A3.values()
+    if (code or "").strip() not in {"", "_Z"}
+}
 
 
 def normalize_country_name(value):

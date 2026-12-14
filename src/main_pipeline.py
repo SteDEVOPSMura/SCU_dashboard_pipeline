@@ -89,7 +89,7 @@ except ImportError:
 
 DATASETS_TO_PROCESS = [
     {
-        "filename": "Candidature.csv",
+        "filename": "candidature.csv",
         "raw_key": "candidature",
         "anonymize": True,
         "group_cols": [
@@ -100,7 +100,7 @@ DATASETS_TO_PROCESS = [
         ],
     },
     {
-        "filename": "Candidature_tipo.csv",
+        "filename": "candidature_tipo.csv",
         "raw_key": "candidature_tipo",
         "anonymize": True,
         "group_cols": [
@@ -112,7 +112,7 @@ DATASETS_TO_PROCESS = [
         ],
     },
     {
-        "filename": "Volontari.csv",
+        "filename": "volontari.csv",
         "raw_key": "volontari",
         "anonymize": True,
         "group_cols": [
@@ -126,7 +126,7 @@ DATASETS_TO_PROCESS = [
         ],
     },
     {
-        "filename": "Volontari_tipo.csv",
+        "filename": "volontari_tipo.csv",
         "raw_key": "volontari_tipo",
         "anonymize": True,
         "group_cols": [
@@ -137,10 +137,10 @@ DATASETS_TO_PROCESS = [
             "titolo_studio_conseguimento",
         ],
     },
-    {"filename": "Enti.csv", "raw_key": "enti"},
-    {"filename": "Programmi.csv", "raw_key": "programmi"},
-    {"filename": "Progetti.csv", "raw_key": "progetti"},
-    {"filename": "Posizioni.csv", 
+    {"filename": "enti.csv", "raw_key": "enti"},
+    {"filename": "programmi.csv", "raw_key": "programmi"},
+    {"filename": "progetti.csv", "raw_key": "progetti"},
+    {"filename": "posizioni.csv", 
      "raw_key": "posizioni",
      "anonymize": False,
      "group_cols": [
@@ -265,9 +265,13 @@ def run_cleaning_stage(raw_dataframes):
 
 def run_deployment_stage(processed_files):
     """
-    Fase 5: Pubblicazione degli output e simulazione del trasferimento FTP.
+    Fase 5: Pubblica e trasferisce solo gli output che superano i controlli.
     """
     logger.info("=== FASE 5: Pubblicazione dei dataset e dei vocabolari ===")
+    if not processed_files:
+        logger.error("Nessun dataset ha superato la QA; pubblicazione e FTP saltati.")
+        return False
+
     original_csvs = []
     published_csvs = []
     vocabularies_path = os.path.join(DATA_PUBLISH_DIR, "vocabolari-scu.jsonld")
@@ -307,16 +311,40 @@ def run_deployment_stage(processed_files):
     logger.info(f"Dataset e vocabolari scritti nella cartella di pubblicazione: {DATA_PUBLISH_DIR}")
 
     # genera RDF per i dataset pubblicati
-    try:    
-        rdf_generator.generate_rdf_for_published_datasets(published_csvs, vocabularies_path, DATA_PUBLISH_DIR)
+    try:
+        valid_csvs = rdf_generator.generate_rdf_for_published_datasets(
+            published_csvs,
+            vocabularies_path,
+            DATA_PUBLISH_DIR,
+        )
     except ImportError:
-        logger.warning("Modulo 'rdf_generator' non trovato. La generazione RDF dei dataset pubblicati è stata saltata.")
+        logger.exception(
+            "Modulo 'rdf_generator' non disponibile; dataset non inviati."
+        )
+        return False
 
-    ftp_upload()
+    if not valid_csvs:
+        logger.error(
+            "Nessun dataset ha superato i controlli CSVW e IRI; invio FTP saltato."
+        )
+        return False
+
+    files_to_upload = [vocabularies_path]
+    for csv_file in valid_csvs:
+        files_to_upload.extend(
+            (
+                csv_file,
+                csv_file.replace(".csv", ".csv-metadata.jsonld"),
+                csv_file.replace(".csv", ".ttl"),
+            )
+        )
+
+    ftp_upload(files_to_upload)
     logger.info("=== PIPELINE OPEN DATA COMPLETATA CON SUCCESSO! ===")
+    return True
 
-def ftp_upload():
-    """Registra l'invio FTP previsto senza aprire una connessione."""
+def ftp_upload(files):
+    """Invia via FTP solo i file che hanno superato i controlli di pubblicazione."""
     required = {
         "FTP_SERVER": os.getenv("FTP_SERVER"),
         "FTP_IS_ANONYMOUS": os.getenv("FTP_IS_ANONYMOUS")
@@ -333,14 +361,16 @@ def ftp_upload():
         logger.error("Configurazione FTP incompleta: " + ", ".join(missing))
 
 
-    files = sorted(
-        os.path.join(DATA_PUBLISH_DIR, name)
-        for name in os.listdir(DATA_PUBLISH_DIR)
-        if os.path.isfile(os.path.join(DATA_PUBLISH_DIR, name))
-    )
+    files = sorted(set(files))
     if not files:
         raise RuntimeError(
-            f"Nessun file da trasferire trovato in {DATA_PUBLISH_DIR}"
+            "Nessun file validato da trasferire."
+        )
+    missing_files = [path for path in files if not os.path.isfile(path)]
+    if missing_files:
+        raise FileNotFoundError(
+            "File validati mancanti prima dell'invio FTP: "
+            + ", ".join(missing_files)
         )
     ftp = ftplib.FTP()
     try:
@@ -393,11 +423,12 @@ def main():
         raw_dataframes = load_and_prepare_raw_datasets(raw_files)
         cleaned_data, processed_files = run_cleaning_stage(raw_dataframes)
         anonym_dataframe, processed_files = run_anonymization_stage(cleaned_data)
-        run_quality_assurance_stage(
+        valid_files = run_quality_assurance_stage(
             processed_files,
             check_cross_dataset_totals=not using_example_data,
         )
-        run_deployment_stage(processed_files)
+        if not valid_files or not run_deployment_stage(valid_files):
+            return 1
     except Exception:
         logger.exception("Pipeline interrotta a causa di un errore.")
         return 1

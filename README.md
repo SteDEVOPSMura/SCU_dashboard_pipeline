@@ -25,8 +25,8 @@ L'orchestratore è `src/main_pipeline.py`. La sequenza corrente è:
    dello stage e il file non viene creato né riutilizzato.
 4. **Controlli di qualità**: controlla completezza, domini ammessi, misure
    numeriche, duplicati, coerenza di alcuni totali e il conteggio minimo dei
-   quattro dataset soggetti al controllo k: `Candidature.csv`,
-   `Candidature_tipo.csv`, `Volontari.csv` e `Volontari_tipo.csv`.
+   quattro dataset soggetti al controllo k: `candidature.csv`,
+   `candidature_tipo.csv`, `volontari.csv` e `volontari_tipo.csv`.
    Il controllo k legge rispettivamente `num_domande_presentate` oppure
    `num_volontari`; la soglia è `k≥5`, quindi un conteggio pari a 5 è ammesso.
 5. **Pubblicazione**: scrive i CSV in `src/data/publish/`, genera
@@ -42,7 +42,7 @@ impedisce il salvataggio e il riutilizzo del dataset non conforme. Un file
 non conforme già presente nella cartella `anonymized` non viene però eliminato
 dal disco; non viene restituito agli stage successivi. Gli altri problemi
 rilevati dal controllo qualità vengono registrati nel log e, in generale, non
-bloccano la pubblicazione. Se manca uno dei due dataset Candidature necessari
+bloccano la pubblicazione. Se manca uno dei due dataset candidature necessari
 al confronto dei totali, quel confronto interrompe la pipeline. La
 generalizzazione non costituisce da sola una certificazione di anonimato:
 verificare i risultati prima della diffusione.
@@ -51,8 +51,8 @@ L'upload usa FTP standard, che non cifra credenziali né contenuti. Per dati
 riservati, non usare FTP non cifrato: predisporre un trasporto sicuro prima di
 abilitare l'invio.
 
-I dataset elaborati sono `Candidature`, `Candidature_tipo`, `Volontari`,
-`Volontari_tipo`, `Enti`, `Programmi`, `Progetti` e `Posizioni`.
+I dataset elaborati sono `candidature`, `candidature_tipo`, `volontari`,
+`volontari_tipo`, `enti`, `programmi`, `progetti` e `posizioni`.
 
 ## Struttura del progetto
 

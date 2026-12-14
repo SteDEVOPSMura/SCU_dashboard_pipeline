@@ -5,7 +5,7 @@
   "rdfs:seeAlso": {
     "@type": ["qb:DataSet", "dcat:Dataset"]
   },
-  "url": "Programmi.csv",
+  "url": "programmi.csv",
   "http://purl.org/dc/terms/title": "Programmi di intervento del Servizio Civile Universale per bando, tipo di ente, ambito di azione e settore",
   "http://purl.org/dc/terms/publisher": {
     "@id": "https://w3id.org/italia/data/public-organization/dpgscu"
