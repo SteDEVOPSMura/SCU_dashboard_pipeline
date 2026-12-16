@@ -1,3 +1,4 @@
+import heapq
 import logging
 import os
 import pandas as pd
@@ -36,58 +37,110 @@ def anonymize_low_count(
 
     # Colonne fisse (non da generalizzare)
     fixed_cols = [c for c in df.columns if c not in [*group_cols, count_col]]
+    row_count = len(work)
+    counts = work[count_col].to_numpy(copy=True)
+    active = np.ones(row_count, dtype=bool)
+    versions = np.zeros(row_count, dtype=np.int64)
+    pending = [
+        (count, row_idx, 0)
+        for row_idx, count in enumerate(counts)
+        if pd.notna(count) and count < k
+    ]
+    heapq.heapify(pending)
+
+    missing_value = object()
+    fixed_values = [
+        work[column].to_numpy(dtype=object)
+        for column in fixed_cols
+    ]
+    fixed_keys = []
+    fixed_groups = {}
+    for row_idx in range(row_count):
+        key = tuple(
+            missing_value if pd.isna(values[row_idx]) else values[row_idx]
+            for values in fixed_values
+        )
+        fixed_keys.append(key)
+        fixed_groups.setdefault(key, []).append(row_idx)
+    fixed_group_indices = {
+        key: np.asarray(indices, dtype=np.intp)
+        for key, indices in fixed_groups.items()
+    }
+    group_values = {
+        column: work[column].to_numpy(dtype=object, copy=True)
+        for column in group_cols
+    }
     leftover = []
 
-    while True:
-        # Trova le righe con conteggio < k
-        under = work[work[count_col] < k]
-        if under.empty:
-            break
-
-        # Prendi la riga con il conteggio minimo tra quelle sotto k
-        row_idx = under[count_col].idxmin()
-        row = work.loc[row_idx]
-        # rimuove la riga dal pool
-        pool = work.drop(index=row_idx)
-
-        # Filtra solo righe uguali sulle colonne fisse
-        mask = np.ones(len(pool), dtype=bool)
-        for fcol in fixed_cols:
-            r_val = row[fcol]
-            p_vals = pool[fcol].to_numpy(dtype=object)
-            match = pd.isna(p_vals) if pd.isna(r_val) else (~pd.isna(p_vals)) & (p_vals == r_val)
-            mask &= match
-
-        
-        compat = pool.loc[mask] # applica la maschera per ottenere le righe compatibili
-        low = compat[compat[count_col] < k] # seleziona le righe compatibili con conteggio < k
-        cands = low if not low.empty else compat[compat[count_col] >= k].nsmallest(50, count_col)
-
-        if cands.empty:
-            leftover.append(row)
-            work = work.drop(index=row_idx)
+    while pending:
+        _, row_idx, version = heapq.heappop(pending)
+        if not active[row_idx] or version != versions[row_idx]:
             continue
 
-        scores = sum(
-            _column_similarity(cands[c].to_numpy(dtype=object), row[c], other_label, 0.75)
-            for c in group_cols
+        row = work.loc[row_idx]
+        group_indices = fixed_group_indices[fixed_keys[row_idx]]
+        candidates = group_indices[
+            active[group_indices] & (group_indices != row_idx)
+        ]
+        candidate_counts = counts[candidates]
+        low_mask = candidate_counts < k
+        if low_mask.any():
+            candidates = candidates[low_mask]
+        else:
+            candidates = candidates[candidate_counts >= k]
+            candidate_counts = counts[candidates]
+            order = np.lexsort((candidates, candidate_counts))[:50]
+            candidates = candidates[order]
+
+        if candidates.size == 0:
+            leftover.append(row_idx)
+            active[row_idx] = False
+            continue
+
+        scores = np.zeros(len(candidates), dtype=float)
+        for column in group_cols:
+            scores += _column_similarity(
+                group_values[column][candidates],
+                group_values[column][row_idx],
+                other_label,
+                0.75,
+            )
+        best_pos = int(
+            np.lexsort(
+                (np.arange(len(candidates)), counts[candidates], -scores)
+            )[0]
         )
-        # 1) -scores: massima similarità prima; 2) count_col: a parità, conteggio minore prima
-        best_pos = int(np.lexsort((cands[count_col].to_numpy(), -scores))[0])
-        partner_idx = cands.index[best_pos]
+        partner_idx = int(candidates[best_pos])
         partner = work.loc[partner_idx]
 
-        merged = row.copy() # crea una nuova riga combinando le due righe
+        merged = row.copy()
         merged[count_col] = row[count_col] + partner[count_col]
-        for c in group_cols:
-            if not (pd.isna(row[c]) and pd.isna(partner[c])) and row[c] != partner[c]:
-                merged[c] = other_label
+        for column in group_cols:
+            if not (
+                pd.isna(row[column]) and pd.isna(partner[column])
+            ) and row[column] != partner[column]:
+                merged[column] = other_label
 
         work.loc[row_idx] = merged
-        work = work.drop(index=partner_idx)
+        counts[row_idx] = merged[count_col]
+        for column in group_cols:
+            group_values[column][row_idx] = merged[column]
+        active[partner_idx] = False
+        versions[row_idx] += 1
+        if pd.notna(counts[row_idx]) and counts[row_idx] < k:
+            heapq.heappush(
+                pending,
+                (counts[row_idx], row_idx, int(versions[row_idx])),
+            )
 
+    active_work = work.iloc[np.flatnonzero(active)]
     if leftover:
-        work = pd.concat([work, pd.DataFrame(leftover)], ignore_index=True)
+        work = pd.concat(
+            [active_work, work.iloc[leftover]],
+            ignore_index=True,
+        )
+    else:
+        work = active_work
 
     for col in group_cols:
         if col in REPLACEMENT_MAP:
@@ -96,7 +149,12 @@ def anonymize_low_count(
     return work.loc[:, df.columns]
 
 
-def _column_similarity(cand_col: np.ndarray, target_val, other_label: str, alt_bonus: float = 0.5) -> np.ndarray:
+def _column_similarity(
+        cand_col: np.ndarray,
+        target_val, 
+        other_label: str, 
+        alt_bonus: float = 0.5
+        ) -> np.ndarray:
     """Calcola similarità per una singola colonna favorendo l'accorpamento verso other_label."""
     cand_na = pd.isna(cand_col) # Controlla se i valori del candidato sono NaN
     targ_na = pd.isna(target_val) # Controlla se il valore target è NaN

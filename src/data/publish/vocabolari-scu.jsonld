@@ -5148,7 +5148,10 @@
         "@language": "it",
         "@value": "PIEMONTE"
       },
-      "skos:notation": "01"
+      "skos:notation": "01",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/01"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-02",
@@ -5158,7 +5161,10 @@
         "@language": "it",
         "@value": "VALLE D'AOSTA"
       },
-      "skos:notation": "02"
+      "skos:notation": "02",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/02"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-03",
@@ -5168,7 +5174,10 @@
         "@language": "it",
         "@value": "LOMBARDIA"
       },
-      "skos:notation": "03"
+      "skos:notation": "03",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/03"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-04",
@@ -5178,7 +5187,10 @@
         "@language": "it",
         "@value": "PROVINCIA AUTONOMA DI TRENTO"
       },
-      "skos:notation": "04"
+      "skos:notation": "04",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/04"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-05",
@@ -5188,7 +5200,10 @@
         "@language": "it",
         "@value": "VENETO"
       },
-      "skos:notation": "05"
+      "skos:notation": "05",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/05"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-06",
@@ -5198,7 +5213,10 @@
         "@language": "it",
         "@value": "FRIULI VENEZIA GIULIA"
       },
-      "skos:notation": "06"
+      "skos:notation": "06",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/06"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-07",
@@ -5208,7 +5226,10 @@
         "@language": "it",
         "@value": "LIGURIA"
       },
-      "skos:notation": "07"
+      "skos:notation": "07",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/07"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-08",
@@ -5218,7 +5239,10 @@
         "@language": "it",
         "@value": "EMILIA ROMAGNA"
       },
-      "skos:notation": "08"
+      "skos:notation": "08",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/08"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-09",
@@ -5228,7 +5252,10 @@
         "@language": "it",
         "@value": "TOSCANA"
       },
-      "skos:notation": "09"
+      "skos:notation": "09",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/09"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-10",
@@ -5238,7 +5265,10 @@
         "@language": "it",
         "@value": "UMBRIA"
       },
-      "skos:notation": "10"
+      "skos:notation": "10",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/10"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-11",
@@ -5248,7 +5278,10 @@
         "@language": "it",
         "@value": "MARCHE"
       },
-      "skos:notation": "11"
+      "skos:notation": "11",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/11"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-12",
@@ -5258,7 +5291,10 @@
         "@language": "it",
         "@value": "LAZIO"
       },
-      "skos:notation": "12"
+      "skos:notation": "12",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/12"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-13",
@@ -5268,7 +5304,10 @@
         "@language": "it",
         "@value": "ABRUZZO"
       },
-      "skos:notation": "13"
+      "skos:notation": "13",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/13"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-14",
@@ -5278,7 +5317,10 @@
         "@language": "it",
         "@value": "MOLISE"
       },
-      "skos:notation": "14"
+      "skos:notation": "14",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/14"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-15",
@@ -5288,7 +5330,10 @@
         "@language": "it",
         "@value": "CAMPANIA"
       },
-      "skos:notation": "15"
+      "skos:notation": "15",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/15"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-16",
@@ -5298,7 +5343,10 @@
         "@language": "it",
         "@value": "PUGLIA"
       },
-      "skos:notation": "16"
+      "skos:notation": "16",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/16"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-17",
@@ -5308,7 +5356,10 @@
         "@language": "it",
         "@value": "BASILICATA"
       },
-      "skos:notation": "17"
+      "skos:notation": "17",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/17"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-18",
@@ -5318,7 +5369,10 @@
         "@language": "it",
         "@value": "CALABRIA"
       },
-      "skos:notation": "18"
+      "skos:notation": "18",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/18"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-19",
@@ -5328,7 +5382,10 @@
         "@language": "it",
         "@value": "SICILIA"
       },
-      "skos:notation": "19"
+      "skos:notation": "19",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/19"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-20",
@@ -5338,7 +5395,10 @@
         "@language": "it",
         "@value": "SARDEGNA"
       },
-      "skos:notation": "20"
+      "skos:notation": "20",
+      "skos:exactMatch": {
+        "@id": "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/regions/20"
+      }
     },
     {
       "@id": "scu-voc:regione-sede-_Z",

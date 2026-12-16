@@ -15,6 +15,10 @@ VOCABULARY_NAMESPACE = (
 import country_reference
  
 EU_COUNTRY_BASE = "http://publications.europa.eu/resource/authority/country"
+ITALIAN_REGION_BASE = (
+    "https://w3id.org/italia/controlled-vocabulary/"
+    "territorial-classifications/regions"
+)
 SUPPRESSED_DEF = "Valore soppresso per tutela della riservatezza (k-anonimato)"
  
 # codice regione -> nome (inverto il dizionario nome -> codice)
@@ -305,6 +309,11 @@ VOCABULARIES = (
                static_values=_REGION_CODES + ("SUPPRESSED",),
                closed=True,
                labels={**_REGION_LABELS, "SUPPRESSED": SUPPRESSED_DEF},
+               matches={
+                   code: ("exactMatch", f"{ITALIAN_REGION_BASE}/{code}")
+                   for code in _REGION_CODES
+                   if code.isdigit()
+               },
                markers={"SUPPRESSED": SUPPRESSED_DEF}
                ),
  

@@ -25,8 +25,11 @@ from rdflib import RDF, SKOS, XSD, Graph, Literal, URIRef
 logger = logging.getLogger("MainPipeline")
     
 
-def _log_phase_duration(phase, started_at, csv_file_path, row_count):
+def _log_phase_duration(phase, started_at, csv_file_path, row_count, extra_log=False):
+    if not extra_log:
+        return
     logger.info(
+       
         "Tempo fase RDF - %s: %.3f secondi | righe=%s | %s",
         phase,
         time.perf_counter() - started_at,

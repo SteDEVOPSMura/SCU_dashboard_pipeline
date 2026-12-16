@@ -38,7 +38,10 @@ logger = logging.getLogger("MainPipeline")
 
 def _log_uncaught_exception(exception_type, exception, traceback):
     if issubclass(exception_type, KeyboardInterrupt):
-        sys.__excepthook__(exception_type, exception, traceback)
+        logger.warning(
+            "Interruzione non gestita della pipeline (KeyboardInterrupt).",
+            exc_info=(exception_type, exception, traceback),
+        )
         return
     logger.critical(
         "Errore non gestito fuori dal flusso principale.",
@@ -429,6 +432,12 @@ def main():
         )
         if not valid_files or not run_deployment_stage(valid_files):
             return 1
+    except KeyboardInterrupt:
+        logger.warning(
+            "Pipeline interrotta dall'utente (KeyboardInterrupt).",
+            exc_info=True,
+        )
+        return 130
     except Exception:
         logger.exception("Pipeline interrotta a causa di un errore.")
         return 1
